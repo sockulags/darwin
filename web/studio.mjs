@@ -1,3 +1,4 @@
+import { nightView } from './night.mjs'
 import { helix } from './helix.mjs'
 import { compare } from './pairs.mjs'
 
@@ -419,17 +420,21 @@ node darwin.mjs serve --repo ../agent-os</pre>
               : 'Se detaljer i terminalen.')
     }</p></div>`
   }
+  const openNight = nightView({ main, svg, dialog, post, download, safe, local: !!backend.token })
   function render() {
     const hash = location.hash.slice(1)
     const lab = ['context', 'patch', 'original', 'experiment'].includes(hash)
     const reviews = hash === 'blind' || hash.startsWith('review-')
-    const section = reviews
-      ? 'blind'
-      : lab || hash === 'runs'
-        ? 'runs'
-        : ['latest', 'history', 'reverse'].includes(hash)
-          ? 'history'
-          : 'overview'
+    const section =
+      hash === 'night'
+        ? 'night'
+        : reviews
+          ? 'blind'
+          : lab || hash === 'runs'
+            ? 'runs'
+            : ['latest', 'history', 'reverse'].includes(hash)
+              ? 'history'
+              : 'overview'
     $('lab').hidden = !lab
     $('blind').hidden = !reviews
     main.hidden = lab || reviews
@@ -448,6 +453,10 @@ node darwin.mjs serve --repo ../agent-os</pre>
       if (Number.isInteger(i) && trials[i]) blind(i)
       return
     }
+    if (section === 'night') {
+      main.replaceChildren()
+      return openNight()
+    }
     if (section === 'history') history(hash === 'history' ? saved : hash === 'reverse' ? reverse : campaign())
     else if (section === 'runs') {
       main.innerHTML = grid('Körningar', progress() + runs(true))
@@ -459,7 +468,13 @@ node darwin.mjs serve --repo ../agent-os</pre>
     } else {
       main.innerHTML = grid(
         'Översikt',
-        '<section id="feature" aria-label="Utvalda resultat"></section>' + runs(false),
+        '<section id="feature" aria-label="Utvalda resultat"></section>' +
+          '<a class="tonight" href="#night">' +
+          svg('moon') +
+          '<b>Nattkörning</b><span>Rapport och schema</span>' +
+          svg('arrow') +
+          '</a>' +
+          runs(false),
       )
       card()
     }

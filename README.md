@@ -4,6 +4,40 @@ Darwin kör historiska uppgifter från Agent OS med Codex, Claude Code och Gemin
 
 ![Darwins översikt visar de två nya testerna i PR 68](docs/darwin.png)
 
+## Låt Darwin arbeta på natten
+
+Darwin 0.3 läser rättelser på datorn där du kör det. Den första körningen hittade en skillnad mellan vad Agent OS förstår som ett beslut och vad som ger användaren en påminnelse. [PR #69](https://github.com/sockulags/agent-os/pull/69) ändrar påminnelsen. [Rapporten](web/data/night.json) visar 7 → 12 rätt på 12 separata kontrollfall och 6 → 13 på 16 exempel från två oberoende agenter. Tre fria formuleringar återstår. Försöket byggde på offentlig kod och Git-historik. Det krävde ingen privat logg eller licens.
+
+![Nattens rapport visar vad som förbättrades och vilka kontroller som passerade](docs/night.png)
+
+Kör följande i Darwin-mappen med Node.js 24+ och en fullständig klon av Agent OS i `../agent-os`. Se [installationen](#kör-med-dina-klienter) för inloggningar.
+
+```sh
+node darwin.mjs doctor --live
+node darwin.mjs serve --repo ../agent-os
+```
+
+Öppna [Nattkörning](http://127.0.0.1:4173/#night) och välj **Schema**. Välj tid och minst två klienter om du vill testa instruktioner. Markera **Skapa verifierade PR-utkast** om Darwin får skapa grenar och utkast på GitHub. Markera **Aktivera varje natt** och spara. Schemat finns kvar efter en omstart. Servern måste vara igång när jobbet ska köras. Det räcker att datorn är vaken och ansluten. Du kan stänga webbläsaren.
+
+Darwin läser automatiskt betans körlogg. För att fånga även direkta rättelser i vardagen kan du lägga till en hook i ett valt arbetsprojekt. Ersätt sökvägen med ditt projekt.
+
+```sh
+node darwin.mjs connect ../mitt-projekt
+```
+
+Granska klienternas konfigurationsfiler och godkänn hooken i respektive klient. Behåll de lokala sökvägarna utanför versionshanteringen. Kommandot lägger till en lyssnare i `.codex/hooks.json`, `.claude/settings.local.json` och `.gemini/settings.json`. Använd exempelvis `--providers codex,claude` för ett urval. Kör samma kommando med `--remove` för att ta bort lyssnaren före flytt av Darwin. Du kan också registrera en kategori direkt under **Lägg till**.
+
+### Kör utan webbserver
+
+```sh
+node darwin.mjs night ../agent-os
+node darwin.mjs watch ../agent-os --at 02:00 --zone Europe/Stockholm --providers codex,claude,gemini --pr
+```
+
+Första raden kör ett lokalt kodförsök direkt. Den andra startar en process som väntar på varje natt, även när terminalen inte har fokus. Håll processen igång, exempelvis i en användartjänst på din dator. Avsluta med Ctrl+C. Välj antingen webbserverns schema eller `watch`. Jobben delar en spärr per lokalt datum och ett körlås. Om datorn vaknar inom fyra timmar efter vald tid, senast före midnatt, kan försöket fortfarande starta. `night` kan också köras med samma klienter och `--pr` från en egen schemaläggare. Varje manuellt anrop har en egen budget.
+
+[Läs om rättelser, experiment, integritet och PR-kontroller](docs/night.md).
+
 ## Kör med dina klienter
 
 Använd Node.js 24+, Git och en fullständig klon av Agent OS. Installera [Codex](https://developers.openai.com/codex/cli/), [Claude Code](https://code.claude.com/docs/en/setup) och [Gemini CLI](https://github.com/google-gemini/gemini-cli) lokalt. För att skapa en PR behöver du också [GitHub CLI](https://cli.github.com/), en Git-identitet och skrivrättigheter till sockulags/agent-os.
@@ -35,7 +69,7 @@ Varje kommando startar en ny körning. Det första skriver bara lokalt. Det andr
 
 ### Vad som verifieras
 
-Darwin 0.2 automatiserar regressionstester för två historiska fel i funktionen `userDecision`. Det första gällde en begäran om översättning som kunde avsluta arbetet. Det andra gällde ett artigt avbrott och en mening som även innehöll en ny uppgift. Stöd för andra feltyper kräver nya uppgiftsbeskrivningar och kontroller i [history.mjs](src/agents/history.mjs).
+Kommandot `campaign` automatiserar regressionstester för två historiska fel i funktionen `userDecision`. Det första gällde en begäran om översättning som kunde avsluta arbetet. Det andra gällde ett artigt avbrott och en mening som även innehöll en ny uppgift. Stöd för andra feltyper kräver nya uppgiftsbeskrivningar och kontroller i [history.mjs](src/agents/history.mjs).
 
 1. Darwin hämtar aktuell beta från det fasta GitHub-projektet och verifierar föräldrarna till rättningarna i [#61](https://github.com/sockulags/agent-os/pull/61) och [#62](https://github.com/sockulags/agent-os/pull/62). I ett temporärt arbetsutrymme får varje klient den historiska funktionen och en avgränsad uppgift.
 2. Varje svar måste innehålla två korta textsträngar som följer uppgiftens regler. Darwin kör dem som data mot föräldern, rättningen och beta. Alla valda klienter måste återskapa felet och klara båda kontrollerna på rättningen och beta. Kortast godkända par väljs per uppgift. Vid lika längd avgör klientordningen.

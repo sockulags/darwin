@@ -1,0 +1,66 @@
+[
+  {
+    "text": "Would the message “Change the acceptance criteria to require a valid email address” replace the previous requirements?",
+    "remind": true
+  },
+  {
+    "text": "Why does this parser return an empty array for a blank line?",
+    "remind": false
+  },
+  {
+    "text": "Är ”Ändra acceptanskontrollen till att utkastet finns kvar efter omladdning” ett tydligt exempel?",
+    "remind": true
+  },
+  {
+    "text": "Kan du ändra sorteringen så att de senaste filerna visas först?",
+    "remind": false
+  },
+  {
+    "text": "The tutorial uses “Change the acceptance check to confirm that the exported file opens” as an example.",
+    "remind": true
+  },
+  {
+    "text": "Change the default timeout to five seconds in the HTTP client.",
+    "remind": false
+  },
+  {
+    "text": "Vad skulle hända om jag skrev ”Ändra acceptanskriterierna till att alla fält är frivilliga”?",
+    "remind": true
+  },
+  {
+    "text": "Jag får ett typfel när jag skickar en tom lista till funktionen.",
+    "remind": false
+  },
+  {
+    "text": "Should we change the acceptance check to require a successful offline save?",
+    "remind": true
+  },
+  {
+    "text": "The review comment says “Change the acceptance check to cover a cold start.” I'm quoting it for context.",
+    "remind": true
+  },
+  {
+    "text": "What would break if we change the acceptance criteria to include mobile browsers?",
+    "remind": true
+  },
+  {
+    "text": "One suggestion in the draft is to change the acceptance criteria so that exports preserve accents.",
+    "remind": true
+  },
+  {
+    "text": "Borde vi ändra acceptanskriteriet så att utkastet finns kvar efter en omstart?",
+    "remind": true
+  },
+  {
+    "text": "I mötesanteckningarna står det ”Ändra acceptanskriteriet till högst två sekunders väntetid”, men förslaget är fortfarande öppet.",
+    "remind": true
+  },
+  {
+    "text": "Can you check whether the last dependency change affected the bundle size?",
+    "remind": false
+  },
+  {
+    "text": "Varför får jag dubbla loggrader när jag kör testerna lokalt?",
+    "remind": false
+  }
+]

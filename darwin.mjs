@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+import { configureProject } from './src/night/hooks.mjs'
+import { night } from './src/night/night.mjs'
+import { capture, record, store, topics } from './src/night/learn.mjs'
 import { localRunner } from './src/agents/local.mjs'
 import { campaign } from './src/agents/campaign.mjs'
 import { selection, doctor } from './src/agents/clients.mjs'
@@ -22,7 +25,7 @@ function serve(port, repo) {
     '.svg': 'image/svg+xml',
   }
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw Error('Invalid port')
-  createServer((req, res) => {
+  const server = createServer((req, res) => {
     res.setHeader(
       'Content-Security-Policy',
       "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
@@ -49,12 +52,20 @@ function serve(port, repo) {
       } catch {}
     }
     res.writeHead(404).end()
-  }).listen(port, '127.0.0.1', () => console.log('Darwin http://127.0.0.1:' + port))
+  }).listen(port, '127.0.0.1', () => {
+    console.log('Darwin http://127.0.0.1:' + port)
+    if (api) server.on('close', api.schedule())
+  })
 }
 
 async function main([cmd, file, ...args]) {
   if (!cmd || ['help', '--help', '-h'].includes(cmd))
     return console.log(`Darwin · Node 24+
+  night AGENT_OS_REPO [--github] [--pr] [--providers codex,claude,gemini]
+  watch AGENT_OS_REPO [same options] [--at 02:00] [--zone Europe/Stockholm]
+  connect PROJECT [--providers codex,claude,gemini] [--remove]
+  correct TOPIC                        Add one correction by category
+  capture                              Read a user prompt event from stdin
   doctor [--live]                      Check local CLI sessions, optionally send a ping
   campaign AGENT_OS_REPO [--pr] [--reverse] Replay #61 + #62 and verify tests on beta
     [--providers codex,claude,gemini | --answers DIR] [--out DIR]
@@ -68,6 +79,15 @@ async function main([cmd, file, ...args]) {
   inspect RUNS.json                    Validate and print a decision
   run, search, replay accept --rounds N and --out FOLDER.
   Use only trusted drivers. They run with your local privileges.`)
+  if (cmd === 'connect') return configureProject(file, args, import.meta.filename)
+  if (cmd === 'night' || cmd === 'watch') return night(cmd, file, args)
+  if (cmd === 'correct' && topics.includes(file) && !args.length) return console.log(record(store(), file))
+  if (cmd === 'capture') {
+    try {
+      capture(store(), JSON.parse(readFileSync(0, 'utf8')))
+    } catch {}
+    return console.log('{}')
+  }
   if (cmd === 'campaign') return campaign(file, args)
   if (cmd === 'doctor' && (!file || file === '--live') && !args.length) {
     const status = await doctor(selection(), !!file)

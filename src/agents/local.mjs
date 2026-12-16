@@ -1,3 +1,5 @@
+import { store, record, topics } from '../night/learn.mjs'
+import { dashboard, getSettings, takeSlot, saveSettings, webSettings } from '../night/schedule.mjs'
 import { randomUUID } from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -11,7 +13,33 @@ export function localRunner(repo, port, cli) {
   const host = '127.0.0.1:' + port
   let current,
     active = false
-  return async (req, res) => {
+  const dir = store()
+  function startNight(settings) {
+    active = true
+    const args = [
+      cli,
+      'night',
+      repo,
+      ...(settings.pr ? ['--pr'] : []),
+      ...(settings.providers ? ['--providers', settings.providers] : []),
+    ]
+    const child = spawn(process.execPath, args, { stdio: ['ignore', 'inherit', 'inherit'] })
+    child.once('error', () => {
+      active = false
+    })
+    child.once('close', () => {
+      active = false
+    })
+  }
+  function checkTime() {
+    try {
+      const settings = getSettings(dir)
+      if (!active && settings.enabled && takeSlot(dir, settings)) startNight(settings)
+    } catch {
+      console.error('Unable to read night schedule')
+    }
+  }
+  const handle = async (req, res) => {
     const send = (status, body = {}) => {
       res.writeHead(status, {
         'Content-Type': 'application/json',
@@ -23,6 +51,13 @@ export function localRunner(repo, port, cli) {
     }
     const origin = req.headers.origin
     if (req.headers.host !== host || (origin && origin !== 'http://' + host)) return send(403)
+    if (req.method === 'GET' && req.url === '/api/night') {
+      try {
+        return send(200, { ...dashboard(dir), active })
+      } catch {
+        return send(500)
+      }
+    }
     if (req.method === 'GET' && req.url === '/api/state') {
       let run
       if (current)
@@ -47,6 +82,15 @@ export function localRunner(repo, port, cli) {
       }
       const payload = JSON.parse(text)
       if (active) return send(409)
+      if (req.url === '/api/schedule') return send(200, saveSettings(dir, payload))
+      if (req.url === '/api/night') {
+        startNight(webSettings(payload))
+        return send(202, { active })
+      }
+      if (req.url === '/api/correct' && Object.keys(payload).length === 1 && topics.includes(payload.topic)) {
+        record(dir, payload.topic)
+        return send(200, { ok: true })
+      }
       if (req.url === '/api/check') return send(200, await doctor(selection(), payload.live === true))
       if (
         req.url !== '/api/run' ||
@@ -83,4 +127,11 @@ export function localRunner(repo, port, cli) {
       return send(400)
     }
   }
+  handle.schedule = () => {
+    checkTime()
+    const timer = setInterval(checkTime, 60000)
+    timer.unref()
+    return () => clearInterval(timer)
+  }
+  return handle
 }

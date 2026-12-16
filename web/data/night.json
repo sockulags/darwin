@@ -1,0 +1,160 @@
+{
+  "schema": "darwin-night/v1",
+  "key": "2026-12-16T22-06-25.468Z-7c23ca",
+  "started": "2026-12-16T22:06:25.468Z",
+  "target": "agent/beta-skeleton",
+  "publish": true,
+  "attempts": [
+    {
+      "job": "reminders",
+      "status": "verified"
+    }
+  ],
+  "requests": 0,
+  "step": "ready",
+  "signals": {
+    "counts": {
+      "acceptance": 0,
+      "scope": 0,
+      "closure": 0,
+      "verification": 0,
+      "lesson": 0,
+      "regression": 0,
+      "other": 0
+    },
+    "sources": {
+      "manual": 0,
+      "log": 0,
+      "hook": 0,
+      "github": 0
+    },
+    "total": 0
+  },
+  "queue": [
+    {
+      "job": "reminders",
+      "weight": 1
+    }
+  ],
+  "base": "30b0ce50fbd277441f00ac5f63e8077b82879550",
+  "experiment": {
+    "variants": [
+      {
+        "words": [
+          "byt ut"
+        ],
+        "total": 10,
+        "before": 5,
+        "after": 6,
+        "gains": 1,
+        "losses": 0
+      },
+      {
+        "words": [
+          "acceptanskriteriet"
+        ],
+        "total": 10,
+        "before": 5,
+        "after": 6,
+        "gains": 1,
+        "losses": 0
+      },
+      {
+        "words": [
+          "acceptanskriterierna"
+        ],
+        "total": 10,
+        "before": 5,
+        "after": 6,
+        "gains": 1,
+        "losses": 0
+      },
+      {
+        "words": [
+          "acceptance criteria"
+        ],
+        "total": 10,
+        "before": 5,
+        "after": 6,
+        "gains": 1,
+        "losses": 0
+      },
+      {
+        "words": [
+          "acceptance check"
+        ],
+        "total": 10,
+        "before": 5,
+        "after": 6,
+        "gains": 1,
+        "losses": 0
+      },
+      {
+        "words": [
+          "acceptanskriteriet",
+          "acceptanskriterierna",
+          "acceptance criteria",
+          "acceptance check"
+        ],
+        "total": 10,
+        "before": 5,
+        "after": 9,
+        "gains": 4,
+        "losses": 0
+      },
+      {
+        "words": [
+          "byt ut",
+          "acceptanskriteriet",
+          "acceptanskriterierna",
+          "acceptance criteria",
+          "acceptance check"
+        ],
+        "total": 10,
+        "before": 5,
+        "after": 10,
+        "gains": 5,
+        "losses": 0
+      }
+    ],
+    "words": [
+      "byt ut",
+      "acceptanskriteriet",
+      "acceptanskriterierna",
+      "acceptance criteria",
+      "acceptance check"
+    ],
+    "history": {
+      "total": 12,
+      "before": 7,
+      "after": 12,
+      "gains": 5,
+      "losses": 0
+    },
+    "holdout": {
+      "total": 12,
+      "before": 7,
+      "after": 12,
+      "gains": 5,
+      "losses": 0
+    },
+    "independent": {
+      "total": 16,
+      "before": 6,
+      "after": 13,
+      "gains": 7,
+      "losses": 0
+    }
+  },
+  "job": "reminders",
+  "branch": "agent/darwin-night-reminders-ee9b99a508e2",
+  "checks": {
+    "baseline": 162,
+    "candidate": 163,
+    "sha256": "41e70932ee0fb70c072b398a77002ec0fd2add2fed4147578000dc55f77eb3e5"
+  },
+  "head": "2dca7bb52bdf488fce51149865298417966e668c",
+  "url": "https://github.com/sockulags/agent-os/pull/69",
+  "ci": "ready",
+  "finished": "2026-12-16T22:07:58.932Z"
+}

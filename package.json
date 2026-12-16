@@ -1,6 +1,6 @@
 {
   "name": "darwin-lab",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Reproducible, paired experiments and blind reviews for agent workflows",
   "type": "module",

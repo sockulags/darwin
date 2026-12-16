@@ -8,6 +8,7 @@
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="app.css" />
     <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="night.css" />
     <script type="module" src="app.mjs"></script>
   </head>
   <body>
@@ -65,6 +66,9 @@
         <path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M9 9a3 3 0 1 1 5 2q-2 1-2 3m0 3v.1" />
       </symbol>
       <symbol id="console" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7" /></symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M21 13A9.3 9.3 0 1 1 11 3a7.3 7.3 0 0 0 10 10ZM18 2v6m-3-3h6" />
+      </symbol>
       <symbol id="chart-bars" viewBox="0 0 24 24">
         <path d="M4 20v-4m7 4V10m7 10V4" stroke-width="4" stroke-linecap="butt" />
       </symbol>
@@ -114,6 +118,8 @@
           ><svg><use href="#chart-bars" /></svg>Översikt</a
         ><a href="#runs"
           ><svg><use href="#play" /></svg>Körningar</a
+        ><a href="#night"
+          ><svg><use href="#moon" /></svg>Nattkörning</a
         ><a href="#history"
           ><svg><use href="#clock" /></svg>Historik</a
         ><a href="#blind"
@@ -125,7 +131,7 @@
       <button id="settings">
         <svg><use href="#gear" /></svg>Inställningar
       </button>
-      <div id="mode"><i></i><span>Visningsläge</span><small>v0.2</small></div>
+      <div id="mode"><i></i><span>Visningsläge</span><small>v0.3</small></div>
     </aside>
     <div id="workspace">
       <main id="studio"></main>

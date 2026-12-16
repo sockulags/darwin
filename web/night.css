@@ -1,0 +1,355 @@
+.tonight,
+.nightrow,
+.nightbar,
+.nightbar span,
+.nighttag,
+.nightlinks,
+.nightstats,
+.state,
+.plotkeys,
+.plotkeys span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tonight {
+  margin: 17px 0 0;
+  border-radius: 10px;
+  border: 1px solid #333c46;
+  background: linear-gradient(100deg, #191f2a, #11161b);
+  padding: 13px 20px;
+}
+.tonight svg:first-child,
+.nightbar svg {
+  color: #acbcff;
+}
+.tonight span,
+.nightbar,
+.nighttag,
+.nightstats span,
+.blindcount small,
+.plotkeys {
+  color: #b4bfcc;
+  font-size: 14px;
+}
+.tonight svg:last-child {
+  margin-left: auto;
+}
+.nightbar,
+.nightlinks,
+.nightrow {
+  justify-content: space-between;
+}
+.nightbar {
+  margin: 1px 0 20px;
+}
+#night-pick,
+#topic,
+#night-time {
+  padding: 9px 13px;
+  border: 1px solid #3b444a;
+  border-radius: 8px;
+  max-width: 100%;
+  font-size: 14px;
+  color: #e5e9f1;
+}
+#night-time {
+  width: 128px;
+  height: 40px;
+}
+.nightfeature,
+.nightevidence {
+  position: relative;
+  isolation: isolate;
+  border-radius: 16px;
+  border: 1px solid #414b65;
+  background: linear-gradient(104deg, #171d2c 4%, #101521 57%, #0a0e17);
+  overflow: hidden;
+}
+.nightfeature:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -9%;
+  width: 52%;
+  height: 160%;
+  top: -50%;
+  background:
+    radial-gradient(circle at center, transparent 28%, #889ede 28.5%, #506eae3f 29%, transparent 42%),
+    repeating-radial-gradient(circle, #6986c75c 0 1px, transparent 1.5px 16px);
+  mask-image: linear-gradient(to left, #000, transparent 96%);
+}
+.nightfeature > div:first-of-type,
+.nightevidence {
+  padding: 28px 32px;
+}
+.nightfeature h2 {
+  margin: 18px 0 9px;
+  font-size: clamp(27px, 2.4vw, 36px);
+}
+.nighttag {
+  font-family: var(--mono);
+}
+.nightfeature p {
+  max-width: min(65ch, 72%);
+}
+.nightstats {
+  margin-top: 24px;
+  gap: 0;
+}
+.nightstats > div {
+  display: grid;
+  gap: 2px;
+  padding: 0 24px;
+  border-left: 1px solid #415267;
+}
+.nightstats > div:first-child {
+  padding-left: 0;
+  border: 0;
+}
+.nightstats b {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.nightstats > div:first-child b,
+.state.passed,
+.nightfeature .open-link {
+  color: var(--green);
+}
+.nightrow {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.nightfeature > .nightrow {
+  padding: 7px 30px;
+  background: #0d121bcc;
+  border-color: #374258;
+}
+.nightanalysis {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(22px, 4vw, 80px);
+  margin: 28px 0;
+}
+.nightanalysis h3 {
+  margin: 0 0 18px;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+.nightanalysis p {
+  margin: 6px 0 17px;
+}
+.blindcount {
+  font-size: 38px;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.blindcount small {
+  font-weight: 500;
+  letter-spacing: 0;
+  font-size: 18px;
+}
+.variant {
+  display: grid;
+  grid-template-columns: 145px 1fr 44px;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.variant > div {
+  height: 11px;
+  display: flex;
+  background: #252b31;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.variant i,
+.plotkeys span:before {
+  background: #65718a;
+}
+.variant b,
+.plotkeys span + span:before {
+  background: #85a2dd;
+}
+.variant.best b {
+  background: var(--green);
+}
+.variant.best {
+  color: var(--green);
+  font-weight: 600;
+}
+.variant strong {
+  text-align: right;
+  font-size: 13px;
+}
+.plotkeys {
+  gap: 20px;
+  font-size: 13px;
+  margin-top: 16px;
+}
+.plotkeys span {
+  gap: 7px;
+}
+.plotkeys span:before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.signalbox {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+.signalbox p {
+  margin-bottom: 14px;
+}
+.nightlinks {
+  color: var(--green);
+  margin-top: 13px;
+  font-size: 14px;
+}
+.nightlinks button {
+  min-height: 40px;
+}
+#night-error:empty {
+  display: none;
+}
+@media (max-width: 1060px) {
+  .variant {
+    grid-template-columns: 130px 1fr 40px;
+    font-size: 13px;
+  }
+  .nightbar {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 850px) {
+  .nightanalysis {
+    grid-template-columns: 1fr;
+  }
+  .nightfeature p {
+    max-width: 90%;
+  }
+}
+@media (max-width: 630px) {
+  .nightfeature > div:first-of-type,
+  .nightevidence {
+    padding: 19px;
+  }
+  .nightbar,
+  .nightstats span,
+  .nighttag {
+    font-size: 12px;
+  }
+  .nightfeature > .nightrow {
+    padding: 7px 15px;
+    font-size: 13px;
+  }
+  .nightstats > div {
+    padding: 0 10px;
+  }
+  .nightstats > div:last-child {
+    padding-right: 0;
+  }
+  .nightstats b {
+    font-size: 22px;
+  }
+  .nightstats {
+    align-items: flex-start;
+  }
+  .nightfeature p {
+    max-width: 100%;
+    font-size: 14px;
+  }
+  .nightbar select {
+    width: 100%;
+  }
+  .nightfeature:after {
+    opacity: 0.3;
+  }
+  .tonight {
+    padding: 12px 11px;
+    font-size: 14px;
+    gap: 7px;
+  }
+  .tonight span {
+    font-size: 12px;
+  }
+  .tonight svg {
+    width: 17px;
+  }
+  .nightlinks {
+    font-size: 12px;
+  }
+  nav a {
+    font-size: 10px;
+  }
+  aside {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}
+@media (max-width: 375px) {
+  .nightstats b {
+    font-size: 19px;
+  }
+  .nightstats span {
+    font-size: 10px;
+  }
+  nav a {
+    font-size: 9px;
+  }
+  .nightstats > div {
+    padding: 0 7px;
+  }
+  .tonight span {
+    font-size: 11px;
+  }
+  .variant {
+    grid-template-columns: 126px 1fr 39px;
+  }
+}
+.crescent {
+  position: absolute;
+  z-index: -1;
+  right: 11%;
+  top: 12%;
+  width: 13%;
+  max-width: 164px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow:
+    inset 20px -17px 18px -8px #9dc0ff,
+    inset 14px -10px 6px -5px #ddeaff,
+    inset 37px -29px 35px -12px #658bff82;
+  transform: rotate(-13deg);
+  filter: drop-shadow(0 6px 25px #6084f5c2);
+}
+.crescent:after {
+  content: '';
+  position: absolute;
+  right: 20%;
+  top: 27%;
+  border-radius: 100%;
+  width: 3px;
+  height: 3px;
+  background: #d3dfff;
+  box-shadow:
+    -14px -21px 0 -1px #fff,
+    23px -17px 0 0 #89aaf7,
+    51px 50px 0 0 #637dd3,
+    -12px 46px 0 -1px white,
+    72px 10px 0 -1px white,
+    -138px -10px 0 0 #96acff,
+    -156px 56px 0 -1px #fff,
+    56px -48px 0 -1px #fff,
+    -93px -40px 0 -1px white;
+}
+@media (max-width: 850px) {
+  .crescent {
+    display: none;
+  }
+}

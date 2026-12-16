@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { script, suite, root, mutate, digest, testCode, git } from './history.mjs'
 
-function run(cwd, home, args, input) {
+export function run(cwd, home, args, input) {
   const env = { HOME: home, USERPROFILE: home, TEMP: home, TMP: home, TMPDIR: home, NO_COLOR: '1' }
   for (const name of ['PATH', 'SystemRoot', 'ComSpec', 'PATHEXT', 'LANG'])
     if (process.env[name]) env[name] = process.env[name]
@@ -53,7 +53,7 @@ export function replayPair(work, home, task, pair, historical) {
   return { ...result, verified }
 }
 
-function tests(work, home, files, expectedFailure) {
+export function tests(work, home, files, expectedFailure) {
   const p = run(work, home, ['--test', '--test-reporter=tap', '--test-concurrency=2', ...files])
   const counts = {}
   for (const k of ['pass', 'fail', 'skipped', 'cancelled', 'todo']) {
