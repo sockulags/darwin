@@ -1,0 +1,157 @@
+{
+  "schema": "darwin-night/v1",
+  "key": "2026-12-16T23-08-35.184Z-6a7387",
+  "started": "2026-12-16T23:08:35.184Z",
+  "target": "agent/beta-skeleton",
+  "publish": true,
+  "attempts": [
+    {
+      "job": "discovery",
+      "status": "verified"
+    }
+  ],
+  "requests": 4,
+  "step": "ready",
+  "signals": {
+    "counts": {
+      "acceptance": 0,
+      "scope": 0,
+      "closure": 0,
+      "verification": 0,
+      "lesson": 0,
+      "regression": 0,
+      "other": 0
+    },
+    "sources": {
+      "manual": 0,
+      "log": 0,
+      "hook": 0,
+      "github": 0
+    },
+    "total": 0
+  },
+  "ideas": 1,
+  "queue": [
+    {
+      "job": "discovery",
+      "weight": 1
+    },
+    {
+      "job": "reminders",
+      "weight": 1
+    }
+  ],
+  "base": "43c13358d66634225a8a6bfb8961e9c462a5ffee",
+  "experiment": {
+    "title": "Keep local evidence links working with URL-sensitive filenames",
+    "hypothesis": "A report can show the right filename yet open the wrong artifact if a browser treats part of the name as a fragment or escape sequence. For local previews, screenshots and recordings, the rendered links should reach the exact source files even when a nested directory contains a space or a filename contains a literal # or %20. This should increase the number of correct destinations without losing ordinary links.",
+    "falsifier": "In offline Node.js, render matched in-memory report inputs with ordinary names and with names such as demo #2.html, view%20final.png and take #1.webm. Resolve each rendered destination against the report's file URL with new URL, then compare fileURLToPath with the intended path for that specific entry. If the baseline already reaches every file, the suspected bug is absent. Any missing, incorrect or unresolvable destination after the change refutes the improvement.",
+    "files": [
+      "experimental/agent-os-beta/scripts/evidence-report.mjs"
+    ],
+    "method": "Build temporary HTML reports and resolve the video player’s source against each report URL to check exact file identity, including sibling collisions, while verifying screenshot content separately because this renderer embeds images and offers no preview links.",
+    "reason": "Encoding each path segment preserves directory separators, and the rendered reports resolve to the intended recordings even with a hash in a parent folder or two clips that differ only after a hash, with all four controls still passing.",
+    "roles": [
+      {
+        "role": "scout",
+        "client": "exchange"
+      },
+      {
+        "role": "experiment",
+        "client": "exchange"
+      },
+      {
+        "role": "builder",
+        "client": "exchange"
+      },
+      {
+        "role": "review",
+        "client": "exchange"
+      }
+    ],
+    "seal": "623d33b19cfec18c61a8e8b87548b4c03cb0cf0b7605b9c4eecd9073c07738ba",
+    "training": {
+      "total": 2,
+      "before": 0,
+      "after": 2,
+      "gains": 2,
+      "losses": 0
+    },
+    "holdout": {
+      "total": 2,
+      "before": 0,
+      "after": 2,
+      "gains": 2,
+      "losses": 0
+    },
+    "controls": {
+      "total": 4,
+      "before": 4,
+      "after": 4,
+      "gains": 0,
+      "losses": 0
+    },
+    "outcomes": [
+      {
+        "name": "A numbered WebM take in a folder with spaces resolves to its full filename",
+        "set": "train",
+        "before": false,
+        "after": true
+      },
+      {
+        "name": "The revised recording opens even when its prefix is another valid recording",
+        "set": "train",
+        "before": false,
+        "after": true
+      },
+      {
+        "name": "A hash in a parent folder preserves nested directories and a literal percent escape in the MOV filename",
+        "set": "holdout",
+        "before": false,
+        "after": true
+      },
+      {
+        "name": "Two Unicode clip names that differ only after a hash resolve to distinct files",
+        "set": "holdout",
+        "before": false,
+        "after": true
+      },
+      {
+        "name": "An ordinary MP4 resolves beside the report in its video folder",
+        "set": "control",
+        "before": true,
+        "after": true
+      },
+      {
+        "name": "Spaces in nested folders and the WebM filename survive URL resolution",
+        "set": "control",
+        "before": true,
+        "after": true
+      },
+      {
+        "name": "A literal percent-20 filename stays distinct from a sibling containing a space",
+        "set": "control",
+        "before": true,
+        "after": true
+      },
+      {
+        "name": "The image from the literal percent-20 screenshot path remains accessible",
+        "set": "control",
+        "before": true,
+        "after": true
+      }
+    ]
+  },
+  "job": "discovery",
+  "branch": "agent/darwin-night-discovery-dd8591de5ef6",
+  "checks": {
+    "sha256": "60c10ca9f6b2b706aa79cb5e16c36e488d97f8e940244109f044f802b3b9278c",
+    "baseline": 289,
+    "candidate": 289,
+    "skipped": 4
+  },
+  "head": "e2c1e27cf81ee48cca0ec0bd702d2c4ffaf63293",
+  "url": "https://github.com/sockulags/agent-os/pull/70",
+  "ci": "ready",
+  "finished": "2026-12-16T23:10:56.885Z"
+}

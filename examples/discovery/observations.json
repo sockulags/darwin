@@ -1,0 +1,34 @@
+{
+  "sha256": "60c10ca9f6b2b706aa79cb5e16c36e488d97f8e940244109f044f802b3b9278c",
+  "baseline": 289,
+  "skipped": 4,
+  "skips": [
+    "a clean sketch renders the full page at each width # SKIP no Chrome or Edge on this machine",
+    "a lizard.py in the repository never runs through python -m lizard # SKIP python is not installed",
+    "console errors, uncaught exceptions, and overflow are reported # SKIP no Chrome or Edge on this machine",
+    "real lizard output feeds the same delta # SKIP lizard is not installed"
+  ],
+  "observations": {
+    "original": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    "candidate": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "candidate": 289
+}

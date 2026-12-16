@@ -1,0 +1,46 @@
+{
+  "method": "Build temporary HTML reports and resolve the video player’s source against each report URL to check exact file identity, including sibling collisions, while verifying screenshot content separately because this renderer embeds images and offers no preview links.",
+  "cases": [
+    {
+      "name": "A numbered WebM take in a folder with spaces resolves to its full filename",
+      "set": "train",
+      "expected": true
+    },
+    {
+      "name": "The revised recording opens even when its prefix is another valid recording",
+      "set": "train",
+      "expected": true
+    },
+    {
+      "name": "A hash in a parent folder preserves nested directories and a literal percent escape in the MOV filename",
+      "set": "holdout",
+      "expected": true
+    },
+    {
+      "name": "Two Unicode clip names that differ only after a hash resolve to distinct files",
+      "set": "holdout",
+      "expected": true
+    },
+    {
+      "name": "An ordinary MP4 resolves beside the report in its video folder",
+      "set": "control",
+      "expected": true
+    },
+    {
+      "name": "Spaces in nested folders and the WebM filename survive URL resolution",
+      "set": "control",
+      "expected": true
+    },
+    {
+      "name": "A literal percent-20 filename stays distinct from a sibling containing a space",
+      "set": "control",
+      "expected": true
+    },
+    {
+      "name": "The image from the literal percent-20 screenshot path remains accessible",
+      "set": "control",
+      "expected": true
+    }
+  ],
+  "probe": "import fs from 'node:fs'\nimport path from 'node:path'\nimport { fileURLToPath, pathToFileURL } from 'node:url'\n\nconst { build } = await import(pathToFileURL(path.resolve('experimental/agent-os-beta/scripts/evidence-report.mjs')).href)\nconst screenshot = 'side by side/view%20final.png'\nconst png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64')\nconst entities = { amp: '&', apos: \"'\", quot: '\"', lt: '<', gt: '>' }\nfunction src(html, tags) {\n  const match = html.match(tags)?.[0].match(/\\ssrc\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))/i)\n  const value = match?.slice(1).find(x => x !== undefined)\n  if (!value) throw new Error('Missing media destination')\n  return value.replace(/&(amp|quot|apos|lt|gt|#\\d+|#x[\\da-f]+);/gi, (_, key) => entities[key] ?? String.fromCodePoint(key[1] === 'x' ? parseInt(key.slice(2), 16) : Number(key.slice(1))))\n}\nfunction measure(files, image = false) {\n  const folder = fs.mkdtempSync('/tmp/report-links-')\n  const target = name => path.join(folder, name)\n  function write(name, data) {\n    fs.mkdirSync(path.dirname(target(name)), { recursive: true })\n    fs.writeFileSync(target(name), data)\n  }\n  try {\n    write(screenshot, png)\n    for (const name of files) write(name, 'recording ' + name)\n    return files.every(file => {\n      const evidence = {\n        title: 'Preview check', summary: 'Compare the captured result.', video: { file },\n        claims: [{ claim: 'The result appears.', verdict: 'VERIFIED', check: 'Inspect the capture.', treatment: { image: screenshot } }]\n      }\n      write('evidence.json', JSON.stringify(evidence))\n      const { report } = build(folder, { html: true })\n      const html = fs.readFileSync(report, 'utf8')\n      const base = pathToFileURL(report)\n      if (image) {\n        const url = new URL(src(html, /<img\\b[^>]*>/i), base)\n        if (url.protocol === 'file:') return fileURLToPath(url) === target(screenshot)\n        const inline = url.href.match(/^data:image\\/png;base64,(.+)$/i)\n        return !!inline && Buffer.from(inline[1], 'base64').equals(png)\n      }\n      const player = html.match(/<video\\b[^>]*>[\\s\\S]*?<\\/video\\s*>/i)?.[0] ?? ''\n      const url = new URL(src(player, /<(?:video|source)\\b[^>]*\\ssrc\\s*=[^>]*>/i), base)\n      return fileURLToPath(url) === target(file)\n    })\n  } catch {\n    return false\n  } finally {\n    fs.rmSync(folder, { recursive: true, force: true })\n  }\n}\nconsole.log(JSON.stringify([\n  measure(['screen clips/take #1.webm']),\n  measure(['clips/intro.mp4', 'clips/intro.mp4#revised.mp4']),\n  measure(['session #4/side by side/view%20final.mov']),\n  measure(['cuts/été & hiver#1.mp4', 'cuts/été & hiver#2.mp4']),\n  measure(['video/run.mp4']),\n  measure(['project files/session one/final take.webm']),\n  measure(['video/view final.mp4', 'video/view%20final.mp4']),\n  measure(['video/run.mp4'], true)\n]))"
+}

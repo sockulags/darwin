@@ -353,3 +353,93 @@
     display: none;
   }
 }
+.newidea {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px dashed #465164;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+.newidea:hover {
+  background: #1b222a;
+}
+.newidea span {
+  color: #b4bfcc;
+  font-size: 14px;
+}
+.newidea svg:first-child,
+.hit {
+  color: var(--green);
+}
+.newidea svg:last-child {
+  margin-left: auto;
+}
+#idea-text {
+  display: block;
+  width: 100%;
+  margin: 8px 0 16px;
+  resize: vertical;
+  border-radius: 8px;
+  border: 1px solid #495660;
+  background: #101419;
+  color: inherit;
+  padding: 12px;
+  font: inherit;
+}
+.discovery h2 {
+  max-width: 76%;
+  text-wrap: balance;
+}
+.discoveries,
+.discovery,
+.casepath {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.discoveries section {
+  min-width: 0;
+}
+.discoveries details {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.discoveries summary {
+  cursor: pointer;
+  color: #c1ceef;
+  font-weight: 600;
+  font-size: 15px;
+}
+.casegrid {
+  display: grid;
+  grid-template-columns: 1fr 48px 48px;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  padding: 7px 0;
+}
+.casegrid > *:not(:first-child) {
+  text-align: center;
+}
+.casehead,
+.casepath {
+  color: #a5b2c5;
+  font-size: 13px;
+}
+.casepath {
+  font-family: var(--mono);
+}
+.miss {
+  color: #ffac93;
+}
+@media (max-width: 850px) {
+  .discovery h2 {
+    max-width: 100%;
+  }
+  .newidea span {
+    display: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { enqueue, ideas } from '../discovery/signals.mjs'
 import {
   appendFileSync,
   mkdirSync,
@@ -56,7 +57,7 @@ export function record(dir, topic, session = randomUUID(), source = 'manual') {
   return topic
 }
 const correction =
-  /(?:^|[.!?]\s+)(?:nej\b|jag (?:menade|bad|sa|ville)|du (?:missade|glömde|skulle)|inte så\b|fel\b|no[,! ]|i (?:meant|asked|said|wanted)|you (?:forgot|missed|should have)|that's wrong|instead[, ])/iu
+  /(?:^|[.!?]\s+)(?:nej\b|(?:jag )?(?:kan|kunde) inte\b|det (?:går|fungerar) inte\b|jag (?:menade|bad|sa|ville)|du (?:missade|glömde|skulle)|inte så\b|fel\b|no[,! ]|i (?:meant|asked|said|wanted|can't|couldn't|cannot)|you (?:forgot|missed|should have)|that's wrong|instead[, ])/iu
 export function capture(dir, event) {
   if (
     !['UserPromptSubmit', 'BeforeAgent'].includes(event?.hook_event_name) ||
@@ -71,6 +72,7 @@ export function capture(dir, event) {
     return
   const prompt = event.prompt.trim()
   if (!correction.test(prompt)) return
+  enqueue(dir, prompt, 'hook', String(event.session_id))
   return record(dir, classify(prompt), String(event.session_id), 'hook')
 }
 
@@ -118,4 +120,31 @@ export function collect(
     sources[r.source]++
   }
   return { counts, sources, total: unique.size }
+}
+
+export function researchIdeas(
+  dir,
+  comments = [],
+  log = process.env.AGENT_OS_BETA_LOG || join(homedir(), '.agent-os', 'runs.jsonl'),
+) {
+  const runs = lines(log).filter(
+    (r) =>
+      r.kind === 'run' &&
+      typeof r.id === 'string' &&
+      r.id &&
+      r.decisionRevision > 0 &&
+      typeof r.reason === 'string' &&
+      correction.test(r.reason.trim()),
+  )
+  const reviews = comments
+    .filter(
+      (c) =>
+        c?.user?.login === 'sockulags' &&
+        Number.isSafeInteger(c.id) &&
+        typeof c.body === 'string' &&
+        !/^\/darwin\s+/i.test(c.body.trim()) &&
+        correction.test(c.body.trim()),
+    )
+    .map((c) => ({ id: 'github-' + c.id, reason: c.body, source: 'github' }))
+  return ideas(dir, comments, [...runs.map(({ id, reason }) => ({ id, reason })), ...reviews])
 }

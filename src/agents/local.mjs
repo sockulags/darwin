@@ -1,3 +1,4 @@
+import { enqueue } from '../discovery/signals.mjs'
 import { store, record, topics } from '../night/learn.mjs'
 import { dashboard, getSettings, takeSlot, saveSettings, webSettings } from '../night/schedule.mjs'
 import { randomUUID } from 'node:crypto'
@@ -76,9 +77,10 @@ export function localRunner(repo, port, cli) {
     if (active) return send(409)
     let text = ''
     try {
+      req.setEncoding('utf8')
       for await (const part of req) {
         text += part
-        if (text.length > 512) return send(413)
+        if (text.length > 2048) return send(413)
       }
       const payload = JSON.parse(text)
       if (active) return send(409)
@@ -86,6 +88,10 @@ export function localRunner(repo, port, cli) {
       if (req.url === '/api/night') {
         startNight(webSettings(payload))
         return send(202, { active })
+      }
+      if (req.url === '/api/idea' && Object.keys(payload).length === 1) {
+        enqueue(dir, payload.brief)
+        return send(200, { ok: true })
       }
       if (req.url === '/api/correct' && Object.keys(payload).length === 1 && topics.includes(payload.topic)) {
         record(dir, payload.topic)

@@ -1,6 +1,6 @@
 import { join } from 'node:path'
 import { writeFileSync, readdirSync, existsSync } from 'node:fs'
-import { init, read, write, collect, store } from './learn.mjs'
+import { init, read, write, collect, store, researchIdeas } from './learn.mjs'
 import { selection } from '../agents/clients.mjs'
 
 export function slot(now, at, zone) {
@@ -79,6 +79,7 @@ export function dashboard(dir = store()) {
   return {
     reports,
     signals: collect(dir),
+    ideas: researchIdeas(dir).length,
     schedule: getSettings(dir),
     watch: running ? watch : null,
   }

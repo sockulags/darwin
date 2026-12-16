@@ -13,5 +13,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Prepare offline test image
+        if: runner.os == 'Linux'
+        run: docker pull node:24-bookworm
       - run: npm test
+        env:
+          DARWIN_ISOLATION: ${{ runner.os == 'Linux' && 'docker' || '' }}
       - run: npm run demo

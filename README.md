@@ -6,7 +6,9 @@ Darwin kör historiska uppgifter från Agent OS med Codex, Claude Code och Gemin
 
 ## Låt Darwin arbeta på natten
 
-Darwin 0.3 läser rättelser på datorn där du kör det. Den första körningen hittade en skillnad mellan vad Agent OS förstår som ett beslut och vad som ger användaren en påminnelse. [PR #69](https://github.com/sockulags/agent-os/pull/69) ändrar påminnelsen. [Rapporten](web/data/night.json) visar 7 → 12 rätt på 12 separata kontrollfall och 6 → 13 på 16 exempel från två oberoende agenter. Tre fria formuleringar återstår. Försöket byggde på offentlig kod och Git-historik. Det krävde ingen privat logg eller licens.
+Darwin 0.4 låter fyra agenter ta fram och pröva egna experiment i hela Agent OS. En agent föreslår en hypotes. En annan skriver ett mätprogram innan någon ändrar koden. Den som föreslår ändringen får bara se övningsfallen. En separat granskare kan stoppa förslaget även när alla tester är gröna.
+
+I [PR #70](https://github.com/sockulags/agent-os/pull/70) hittade Darwin en trasig videosökväg i HTML-rapporter. Utfallet gick från 4 till 8 rätt på 8 fall, inklusive två dolda. [Spela upp försöket själv](docs/night.md#spela-upp-ett-verkligt-experiment). Den tidigare [PR #69](https://github.com/sockulags/agent-os/pull/69) om påminnelser är mergad i betan.
 
 ![Nattens rapport visar vad som förbättrades och vilka kontroller som passerade](docs/night.png)
 
@@ -17,7 +19,7 @@ node darwin.mjs doctor --live
 node darwin.mjs serve --repo ../agent-os
 ```
 
-Öppna [Nattkörning](http://127.0.0.1:4173/#night) och välj **Schema**. Välj tid och minst två klienter om du vill testa instruktioner. Markera **Skapa verifierade PR-utkast** om Darwin får skapa grenar och utkast på GitHub. Markera **Aktivera varje natt** och spara. Schemat finns kvar efter en omstart. Servern måste vara igång när jobbet ska köras. Det räcker att datorn är vaken och ansluten. Du kan stänga webbläsaren.
+Öppna [Nattkörning](http://127.0.0.1:4173/#night) och välj **Schema**. Välj tid och minst två inloggade klienter för egna experiment. Använd Bubblewrap på Linux eller förbered Docker med `docker pull node:24-bookworm`. Markera **Skapa verifierade PR-utkast** om Darwin får skapa grenar och utkast på GitHub. Markera **Aktivera varje natt** och spara. Schemat finns kvar efter en omstart. Servern måste vara igång när jobbet ska köras. Det räcker att datorn är vaken och ansluten. Du kan stänga webbläsaren.
 
 Darwin läser automatiskt betans körlogg. För att fånga även direkta rättelser i vardagen kan du lägga till en hook i ett valt arbetsprojekt. Ersätt sökvägen med ditt projekt.
 
@@ -25,7 +27,15 @@ Darwin läser automatiskt betans körlogg. För att fånga även direkta rättel
 node darwin.mjs connect ../mitt-projekt
 ```
 
-Granska klienternas konfigurationsfiler och godkänn hooken i respektive klient. Behåll de lokala sökvägarna utanför versionshanteringen. Kommandot lägger till en lyssnare i `.codex/hooks.json`, `.claude/settings.local.json` och `.gemini/settings.json`. Använd exempelvis `--providers codex,claude` för ett urval. Kör samma kommando med `--remove` för att ta bort lyssnaren före flytt av Darwin. Du kan också registrera en kategori direkt under **Lägg till**.
+Granska klienternas konfigurationsfiler och godkänn hooken i respektive klient. Behåll de lokala sökvägarna utanför versionshanteringen. Kommandot lägger till en lyssnare i `.codex/hooks.json`, `.claude/settings.local.json` och `.gemini/settings.json`. Använd exempelvis `--providers codex,claude` för ett urval. Kör samma kommando med `--remove` för att ta bort lyssnaren före flytt av Darwin. Rättelser matchas lokalt mot offentliga filer. Använd **Ny korrigering** om du vill att agenterna ska få den exakta delbara texten.
+
+Du kan även lägga en delbar rättelse i den lokala kön från terminalen.
+
+```sh
+node darwin.mjs idea "När jag öppnar rapporten går det inte att spela upp inspelningen."
+```
+
+För en separat molnkörning med `--github` kan sockulags skriva en offentlig kommentar i Agent OS som börjar med `/darwin `. Lokala köer och inloggningar följer inte automatiskt med till molnet.
 
 ### Kör utan webbserver
 

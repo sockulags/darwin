@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { repeatExperiment } from './src/discovery/repeat.mjs'
+import { enqueue } from './src/discovery/signals.mjs'
 import { configureProject } from './src/night/hooks.mjs'
 import { night } from './src/night/night.mjs'
 import { capture, record, store, topics } from './src/night/learn.mjs'
@@ -61,9 +63,11 @@ function serve(port, repo) {
 async function main([cmd, file, ...args]) {
   if (!cmd || ['help', '--help', '-h'].includes(cmd))
     return console.log(`Darwin · Node 24+
-  night AGENT_OS_REPO [--github] [--pr] [--providers codex,claude,gemini]
-  watch AGENT_OS_REPO [same options] [--at 02:00] [--zone Europe/Stockholm]
+  night AGENT_OS_REPO [--github] [--pr] [--providers codex,claude,gemini | --exchange FOLDER]
+  repeat AGENT_OS_REPO REPORT.json EXPERIMENT.json  Repeat a sealed test against both commits
+  watch AGENT_OS_REPO [--github] [--pr] [--providers LIST] [--at 02:00] [--zone Europe/Stockholm]
   connect PROJECT [--providers codex,claude,gemini] [--remove]
+  idea [TEXT]                          Add a shareable research brief (default stdin)
   correct TOPIC                        Add one correction by category
   capture                              Read a user prompt event from stdin
   doctor [--live]                      Check local CLI sessions, optionally send a ping
@@ -81,6 +85,10 @@ async function main([cmd, file, ...args]) {
   Use only trusted drivers. They run with your local privileges.`)
   if (cmd === 'connect') return configureProject(file, args, import.meta.filename)
   if (cmd === 'night' || cmd === 'watch') return night(cmd, file, args)
+  if (cmd === 'repeat' && file && args.length === 2)
+    return console.log(JSON.stringify(repeatExperiment(resolve(file), ...args), null, 2))
+  if (cmd === 'idea' && !args.length)
+    return console.log('Queued', enqueue(store(), file ?? readFileSync(0, 'utf8').trim()).slice(0, 12))
   if (cmd === 'correct' && topics.includes(file) && !args.length) return console.log(record(store(), file))
   if (cmd === 'capture') {
     try {

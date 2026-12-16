@@ -25,10 +25,10 @@ function gh(cwd, ...args) {
 function api(work, path) {
   return JSON.parse(gh(work, 'api', repoPath + path))
 }
-export const comments = (work) =>
-  api(work, '/pulls/comments?sort=created&direction=desc&per_page=100').filter((c) =>
-    c.path?.startsWith(root + '/'),
-  )
+export const comments = (work) => [
+  ...api(work, '/pulls/comments?sort=updated&direction=desc&per_page=100'),
+  ...api(work, '/issues/comments?sort=updated&direction=desc&per_page=100'),
+]
 export const tip = (work, branch) =>
   git(work, 'ls-remote', '--heads', 'origin', 'refs/heads/' + branch).split(/\s/)[0]
 export function prior(work, branch) {
@@ -138,9 +138,18 @@ export function stage(work, home, job, changes, update) {
 export function publish(work, dir, report, update) {
   const { job, branch, base, checks, experiment } = report
   const reminder = job === 'reminders'
-  const title = reminder
-    ? 'Explain unrecorded changes to acceptance criteria in both languages'
-    : policies[job].title
+  const discovery = job === 'discovery'
+  const publicText = (text) =>
+    text
+      .replace(/[@<>`\[\]\\]/g, '')
+      .replace(/#(?=\d)/g, 'number ')
+      .replace(/https?:\/\/\S+/gi, '')
+      .trim()
+  const title = discovery
+    ? publicText(experiment.title)
+    : reminder
+      ? 'Explain unrecorded changes to acceptance criteria in both languages'
+      : policies[job].title
   const describe = (title, s) =>
     '- ' +
     title +
@@ -158,38 +167,71 @@ export function publish(work, dir, report, update) {
   const body = [
     '## Change',
     '',
-    ...(reminder
+    ...(discovery
       ? [
-          'Bring the no-decision reminder in line with the verbs and nouns already understood by the decision parser. A question about changing the acceptance check previously produced no guidance. The binding decision parser is unchanged.',
+          publicText(experiment.hypothesis),
           '',
-          'The new hook test failed on the original beta and passed after the change. It checks that the active run stays unchanged and unrelated code requests do not receive the reminder.',
+          '## Reproduction',
           '',
-          '## Observations',
+          publicText(experiment.method),
           '',
-          '- Compared ' + experiment.variants.length + ' vocabulary changes. Chose on the training set only.',
-          describe('Held-out prompts on beta', experiment.holdout),
-          describe('Replay of the reminder from #62 against the same prompts', experiment.history),
-          describe('Independent example set', experiment.independent),
+          describe('Training cases', experiment.training),
+          describe('Held-out cases', experiment.holdout),
+          describe('Controls', experiment.controls),
           '',
-          'The independent examples include informal wording outside the command grammar. Remaining misses are counted above.',
+          'The test was fixed before editing. The author saw only training results. Both trees produced stable results on replay.',
+          '',
+          ...experiment.outcomes.map(
+            (c) =>
+              '- ' + publicText(c.name) + ' (' + c.set + ', ' + (c.before ? 'pass' : 'fail') + ' → pass)',
+          ),
+          '',
+          'Experiment SHA-256 `' + experiment.seal + '`.',
+          '',
+          'Independent review — ' + publicText(experiment.reason),
         ]
-      : [
-          policies[job].summary,
-          '',
-          '## Observations',
-          '',
-          describe('Paired decisions on held-out tasks', experiment.holdout),
-          '- ' +
-            experiment.clients.length +
-            ' client types, two repeats per arm. Every client had to improve with no new misses.',
-          '',
-          'This checks action selection in controlled exercises. It does not measure work completed in production.',
-        ]),
+      : reminder
+        ? [
+            'Bring the no-decision reminder in line with the verbs and nouns already understood by the decision parser. A question about changing the acceptance check previously produced no guidance. The binding decision parser is unchanged.',
+            '',
+            'The new hook test failed on the original beta and passed after the change. It checks that the active run stays unchanged and unrelated code requests do not receive the reminder.',
+            '',
+            '## Observations',
+            '',
+            '- Compared ' +
+              experiment.variants.length +
+              ' vocabulary changes. Chose on the training set only.',
+            describe('Held-out prompts on beta', experiment.holdout),
+            describe('Replay of the reminder from #62 against the same prompts', experiment.history),
+            describe('Independent example set', experiment.independent),
+            '',
+            'The independent examples include informal wording outside the command grammar. Remaining misses are counted above.',
+          ]
+        : [
+            policies[job].summary,
+            '',
+            '## Observations',
+            '',
+            describe('Paired decisions on held-out tasks', experiment.holdout),
+            '- ' +
+              experiment.clients.length +
+              ' client types, two repeats per arm. Every client had to improve with no new misses.',
+            '',
+            'This checks action selection in controlled exercises. It does not measure work completed in production.',
+          ]),
     '',
     '## Checks',
     '',
     '- Base ' + base,
-    '- Full beta suite passed before (' + checks.baseline + ') and after (' + checks.candidate + ').',
+    discovery
+      ? '- Repository tests passed before (' +
+        checks.baseline +
+        ') and after (' +
+        checks.candidate +
+        '). Identical skips in the isolated environment (' +
+        checks.skipped +
+        ').'
+      : '- Full beta suite passed before (' + checks.baseline + ') and after (' + checks.candidate + ').',
     '- Beta contract, repository validator and staged diff passed.',
     '',
     'Review the exact head and require green repository checks before merging.',
@@ -198,6 +240,7 @@ export function publish(work, dir, report, update) {
   checkRemote(work)
   if (tip(work, target) !== base || tip(work, branch) || prior(work, branch))
     throw Error('Remote moved or proposal already exists')
+  if (discovery) git(work, 'switch', '-c', branch)
   git(work, 'commit', '-m', title)
   report.head = git(work, 'rev-parse', 'HEAD')
   if (
