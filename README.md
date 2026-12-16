@@ -1,22 +1,71 @@
 # Darwin
 
-Vilka ändringar hjälper en agent? Darwin jämför två versioner på samma uppgifter, visar nya fel även när totalsiffran stiger och låter en oberoende granskare bedöma svar utan versionsnamn.
+Darwin kör historiska uppgifter från Agent OS med Codex, Claude Code och Gemini CLI, kontrollerar agenternas förslag mot Git-historiken och kan öppna ett verifierat PR-utkast mot `agent/beta-skeleton`.
 
-![Darwin visar ändrade och varierande utfall för 60 fall i Agent OS](docs/darwin.png)
+![Darwins översikt visar de två nya testerna i PR 68](docs/darwin.png)
 
-## Kör lokalt
+## Kör med dina klienter
 
-Du behöver Node.js 24 eller senare. Inga npm-paket, API-nycklar eller externa tjänster behövs för exemplen.
+Använd Node.js 24+, Git och en fullständig klon av Agent OS. Installera [Codex](https://developers.openai.com/codex/cli/), [Claude Code](https://code.claude.com/docs/en/setup) och [Gemini CLI](https://github.com/google-gemini/gemini-cli) lokalt. För att skapa en PR behöver du också [GitHub CLI](https://cli.github.com/), en Git-identitet och skrivrättigheter till sockulags/agent-os.
 
 ```sh
 git clone https://github.com/sockulags/darwin.git
 cd darwin
+git clone --branch agent/beta-skeleton https://github.com/sockulags/agent-os.git ../agent-os
+
+node darwin.mjs doctor
+node darwin.mjs doctor --live
+node darwin.mjs serve --repo ../agent-os
+```
+
+Öppna [Darwin lokalt](http://127.0.0.1:4173) och välj **Ny körning**. Markera en eller flera klienter. Du kan välja **Skapa PR-utkast efter verifiering** för den körningen. Standardvalet sparar en lokal patch. En statisk förhandsvisning kan förbereda ett kommando åt dig. Bara den uttryckligen aktiverade lokala servern kan starta klienterna.
+
+- `doctor` kontrollerar installation och inloggningssätt. `doctor --live` skickar dessutom ett kort provanrop per klient med identifierad session. Det kan förbruka kvot. En hittad session kan ha löpt ut.
+- Vid behov använder du `codex login` med ChatGPT, `claude auth login` med ditt Claude-konto och `gemini` med **Login with Google**. Kör `gh auth login` för GitHub. Behåll inloggningarna på datorn. Darwin har inget formulär för lösenord eller nycklar.
+- Darwin väljer klienternas egna kontosessioner och skickar inte vidare API-nycklar från skalmiljön. Klienternas egna lokala inställningar, tillägg, eventuella avgifter och organisationens regler gäller fortfarande. Kontrollera att automatiserade anrop är tillåtna och att rätt konto används. Någon licens eller kostnadsfri kvot garanteras inte.
+
+### Samma körning direkt från terminalen
+
+```sh
+node darwin.mjs campaign ../agent-os
+node darwin.mjs campaign ../agent-os --providers codex,claude,gemini --pr
+```
+
+Varje kommando startar en ny körning. Det första skriver bara lokalt. Det andra får pusha en ny gren och skapa ett utkast. Du kan välja en delmängd, exempelvis `--providers gemini`. Två uppgifter per vald klient ger sex uppgiftsanrop med standardvalet. Ett fel i en vald klient stoppar körningen. Resultat, förslag och kontrollsummor sparas i en ny mapp under `.darwin/`. Använd `--out KATALOG` för en egen destination.
+
+### Vad som verifieras
+
+Darwin 0.2 automatiserar regressionstester för två historiska fel i funktionen `userDecision`. Det första gällde en begäran om översättning som kunde avsluta arbetet. Det andra gällde ett artigt avbrott och en mening som även innehöll en ny uppgift. Stöd för andra feltyper kräver nya uppgiftsbeskrivningar och kontroller i [history.mjs](src/agents/history.mjs).
+
+1. Darwin hämtar aktuell beta från det fasta GitHub-projektet och verifierar föräldrarna till rättningarna i [#61](https://github.com/sockulags/agent-os/pull/61) och [#62](https://github.com/sockulags/agent-os/pull/62). I ett temporärt arbetsutrymme får varje klient den historiska funktionen och en avgränsad uppgift.
+2. Varje svar måste innehålla två korta textsträngar som följer uppgiftens regler. Darwin kör dem som data mot föräldern, rättningen och beta. Alla valda klienter måste återskapa felet och klara båda kontrollerna på rättningen och beta. Kortast godkända par väljs per uppgift. Vid lika längd avgör klientordningen.
+3. Darwin bygger tester ur en fast mall och kör hela betans skripttestsvit före och efter. Två språkkommandon tas sedan tillfälligt bort ett i taget under verifieringen. De befintliga testerna i filen ska fortfarande vara gröna och det nya ska bli rött för just den mutationen. Ändringarna återställs. Bara den förväntade testfilen får ändras.
+4. Kontraktskontroll, diffkontroll och jämförelse med betans aktuella commit krävs före publicering. Darwin skapar bara en ny `agent/`-gren och ett utkast. Granska GitHubs kontroller på exakt PR-commit före merge. Darwin mergar aldrig själv.
+
+Med `--pr` väljer Darwin det första lediga språkparet. Finns redan en motsvarande gren eller test på betan provar Darwin nästa par med svenska och engelska ombytta. `--reverse` väljer det andra paret direkt. Om båda är upptagna stoppas PR-körningen före modellanrop. Utan `--pr` går ett öppet förslag att mäta på nytt mot betan.
+
+Kör bara med betrodda kloner, klienter och lokala inställningar. Darwin kör betans tester som vanliga processer på din dator, inklusive Git. Nya temporära arbetskataloger och filtrerade miljövariabler är inget fullständigt sandlådeskydd. Resultaten innehåller agenternas text och en PR gör de valda exemplen offentliga. Skicka inga hemligheter. Håll den lokala servern på 127.0.0.1.
+
+## Reproducera den första körningen
+
+[PR #68](https://github.com/sockulags/agent-os/pull/68) bygger på fyra separata agentsvar sparade från Codex i chatten. 162 tester passerade på basen `30b0ce5` och 164 med förslaget. Båda mutationerna missades av de 22 befintliga testerna i den berörda filen. [Rapporten](web/data/campaign.json) visar varje observation. [Den andra körningen](web/data/reverse.json) använde två nya agenter på samma bas. De här mätningarna jämför inte leverantörernas modeller.
+
+```sh
+node darwin.mjs campaign ../agent-os --answers examples/history
+```
+
+Detta använder sparade svar och aktuell beta. Efter att motsvarande tester mergats stoppar Darwin en upprepning. Varje undermapp innehåller en fil per uppgift, `example.json` och `interrupt.json`. Sparade svar kan aldrig blandas med liveklienter i en körning.
+
+## Utforska utan inloggning
+
+```sh
 npm test
 npm start
 ```
 
-Öppna [Darwin](http://127.0.0.1:4173). Alla experiment i webbappen fungerar i webbläsaren. Filer du importerar ligger kvar tills du laddar om fliken.
+Öppna [Darwin](http://127.0.0.1:4173). Dessa exempel behöver inga npm-paket, API-nycklar eller externa tjänster. Filer du importerar ligger kvar tills du laddar om fliken.
 
+- **[Historik](http://127.0.0.1:4173/#history)** visar de sparade svaren, agenternas föreslagna indata, besluten på tre kodversioner och de nya testerna.
 - **[Delad Git-rot](http://127.0.0.1:4173/#experiment)** visar 60 testfall från två versioner av Agent OS. Välj en stapel för att läsa loggen. Sök på `two early prompts` och växla mellan original och testpatch.
 - **[Kontextval](http://127.0.0.1:4173/#context)** finns i menyn vid rubriken. Prova filnamnsvikt 4 och sedan 2. Följ vilket förslag som ger en ny miss och vilket som går vidare. Du kör en liten deterministisk filväljare med tre övningsfall och två separata kontrollfall.
 - **[Blindgranskning](http://127.0.0.1:4173/#blind)** innehåller två försök med fyra agenter vardera. Bedöm sammanfattningarna innan du visar granskarens poäng för de fullständiga svaren.
@@ -73,3 +122,5 @@ node darwin.mjs replay ../agent-os --seed-patch --rounds 2
 Git-historiken måste innehålla båda revisionerna. Darwin läser verifierade Git-objekt till temporära kataloger och ändrar inga filer i klonen. Kör helst med en temporär sökväg utan mellanslag på grund av betans URL-tolkning. Historisk replay är provad på Linux. Den ingår inte i den vanliga testsuiten.
 
 [Läs försöksprotokollet](docs/evidence.md) för omfattning, begränsningar och kopplingen till [Agent OS PR #67](https://github.com/sockulags/agent-os/pull/67).
+
+[Typsnitt och ikoner](docs/attribution.md)

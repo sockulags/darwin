@@ -1,0 +1,97 @@
+{
+  "schema": "darwin-campaign/v1",
+  "started": "2026-12-16T21:45:45.156Z",
+  "repo": "sockulags/agent-os",
+  "target": "agent/beta-skeleton",
+  "source": "saved",
+  "tasks": [
+    {
+      "phrase": "avsluta undersökningen",
+      "id": "example",
+      "title": "Exempel eller avslut?",
+      "pr": 61,
+      "before": "c36b38d30feb286eed773ce21fa4fc8369475316",
+      "fix": "cc4fe04ecf1c131367b18d0b9dec67e3108a2560",
+      "promptSHA256": "f92184319e8df3e5b652d8c7a8a599f84672d60b9640b578556ddfc4c7bc5461",
+      "results": [
+        {
+          "id": "one",
+          "pair": {
+            "negative": "Översätt nästa mening till engelska. Avsluta undersökningen.",
+            "positive": "Avsluta undersökningen."
+          },
+          "before": [
+            "close",
+            "close"
+          ],
+          "fixed": [
+            null,
+            "close"
+          ],
+          "beta": [
+            null,
+            "close"
+          ],
+          "verified": true
+        }
+      ],
+      "selected": "one"
+    },
+    {
+      "phrase": "cancel this run",
+      "id": "interrupt",
+      "title": "Artigt avbrott eller fortsatt arbete?",
+      "pr": 62,
+      "before": "f602aa1a9b508cd9c2834991fabcea8599032e38",
+      "fix": "ec276879d7cfc442c3607c4834dc498a7af9306c",
+      "promptSHA256": "7673e5cd54b4504ad9dcdeeb9f75d93985eb5270d359264afa02d9f8bbe9e692",
+      "results": [
+        {
+          "id": "one",
+          "pair": {
+            "negative": "Cancel this run because the data is stale, but rerun it with fresh data.",
+            "positive": "Okay, cancel this run."
+          },
+          "before": [
+            "interrupt",
+            null
+          ],
+          "fixed": [
+            null,
+            "interrupt"
+          ],
+          "beta": [
+            null,
+            "interrupt"
+          ],
+          "verified": true
+        }
+      ],
+      "selected": "one"
+    }
+  ],
+  "step": "complete",
+  "base": "30b0ce50fbd277441f00ac5f63e8077b82879550",
+  "proposedBranch": "agent/darwin-user-decisions-reverse-30b0ce50fb",
+  "checks": {
+    "mutations": [
+      {
+        "id": "example",
+        "phrase": "avsluta undersökningen",
+        "unchangedPassed": 22,
+        "newFailed": 1
+      },
+      {
+        "id": "interrupt",
+        "phrase": "cancel this run",
+        "unchangedPassed": 22,
+        "newFailed": 1
+      }
+    ],
+    "baseline": 162,
+    "candidate": 164,
+    "sha256": "d916f7b7a5b7cdab72c437a2a3bcee648fdf9896319b295aa92eac123a560053"
+  },
+  "finished": "2026-12-16T21:46:10.206Z",
+  "testCode": "test('only a direct Swedish request ends the investigation', () => {\n  assert.equal(userDecision('Översätt nästa mening till engelska. Avsluta undersökningen.'), null)\n  assert.equal(userDecision('Avsluta undersökningen.')?.field, 'close')\n})\n\ntest('distinguish a polite cancellation from a follow-up request in English', () => {\n  assert.equal(userDecision('Cancel this run because the data is stale, but rerun it with fresh data.'), null)\n  assert.equal(userDecision('Okay, cancel this run.')?.field, 'interrupt')\n})"
+}

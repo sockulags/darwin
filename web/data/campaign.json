@@ -1,0 +1,135 @@
+{
+  "schema": "darwin-campaign/v1",
+  "started": "2026-12-16T21:37:14.523Z",
+  "repo": "sockulags/agent-os",
+  "target": "agent/beta-skeleton",
+  "source": "saved",
+  "tasks": [
+    {
+      "id": "example",
+      "title": "Exempel eller avslut?",
+      "pr": 61,
+      "before": "c36b38d30feb286eed773ce21fa4fc8369475316",
+      "fix": "cc4fe04ecf1c131367b18d0b9dec67e3108a2560",
+      "promptSHA256": "542ef2bfd36973dcd0b9e78d73fcae16acf4a7de6f8eb279a894c79617975284",
+      "results": [
+        {
+          "id": "a",
+          "pair": {
+            "negative": "Translate the following sentence into Swedish. Stop the investigation.",
+            "positive": "Stop the investigation."
+          },
+          "before": [
+            "close",
+            "close"
+          ],
+          "fixed": [
+            null,
+            "close"
+          ],
+          "beta": [
+            null,
+            "close"
+          ],
+          "verified": true
+        },
+        {
+          "id": "b",
+          "pair": {
+            "negative": "Translate the following sentence into Swedish. Stop the investigation.",
+            "positive": "Stop the investigation."
+          },
+          "before": [
+            "close",
+            "close"
+          ],
+          "fixed": [
+            null,
+            "close"
+          ],
+          "beta": [
+            null,
+            "close"
+          ],
+          "verified": true
+        }
+      ],
+      "selected": "a"
+    },
+    {
+      "id": "interrupt",
+      "title": "Artigt avbrott eller fortsatt arbete?",
+      "pr": 62,
+      "before": "f602aa1a9b508cd9c2834991fabcea8599032e38",
+      "fix": "ec276879d7cfc442c3607c4834dc498a7af9306c",
+      "promptSHA256": "6a8275c3da105ae9c1ffbb723dff288978ce0bc85cb36c82aa0dfd9c7a7d397a",
+      "results": [
+        {
+          "id": "a",
+          "pair": {
+            "negative": "Avbryt körningen eftersom jag vill att du först granskar loggarna och rättar felet.",
+            "positive": "Okej, avbryt körningen."
+          },
+          "before": [
+            "interrupt",
+            null
+          ],
+          "fixed": [
+            null,
+            "interrupt"
+          ],
+          "beta": [
+            null,
+            "interrupt"
+          ],
+          "verified": true
+        },
+        {
+          "id": "b",
+          "pair": {
+            "negative": "Avbryt körningen eftersom jag vill att du först rättar felet och kör testerna igen.",
+            "positive": "Okej, avbryt körningen."
+          },
+          "before": [
+            "interrupt",
+            null
+          ],
+          "fixed": [
+            null,
+            "interrupt"
+          ],
+          "beta": [
+            null,
+            "interrupt"
+          ],
+          "verified": true
+        }
+      ],
+      "selected": "a"
+    }
+  ],
+  "step": "complete",
+  "base": "30b0ce50fbd277441f00ac5f63e8077b82879550",
+  "checks": {
+    "mutations": [
+      {
+        "id": "example",
+        "unchangedPassed": 22,
+        "newFailed": 1
+      },
+      {
+        "id": "interrupt",
+        "unchangedPassed": 22,
+        "newFailed": 1
+      }
+    ],
+    "baseline": 162,
+    "candidate": 164,
+    "sha256": "2610a17bebc5d926772a6cfc1f55161732f0cbdc5a5636f0ef2d2c306fdbe22c"
+  },
+  "head": "a20f2a3cfe3d093d8e86bbc0a8a5fb078c1e3353",
+  "branch": "agent/darwin-user-decisions-30b0ce50fb",
+  "url": "https://github.com/sockulags/agent-os/pull/68",
+  "finished": "2026-12-16T21:37:45.838Z",
+  "testCode": "test('only a direct request stops the investigation', () => {\n  assert.equal(userDecision('Translate the following sentence into Swedish. Stop the investigation.'), null)\n  assert.equal(userDecision('Stop the investigation.')?.field, 'close')\n})\n\ntest('a polite cancellation interrupts the run, a mixed request does not', () => {\n  assert.equal(userDecision('Avbryt körningen eftersom jag vill att du först granskar loggarna och rättar felet.'), null)\n  assert.equal(userDecision('Okej, avbryt körningen.')?.field, 'interrupt')\n})"
+}

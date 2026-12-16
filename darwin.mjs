@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+import { localRunner } from './src/agents/local.mjs'
+import { campaign } from './src/agents/campaign.mjs'
+import { selection, doctor } from './src/agents/clients.mjs'
 import { createServer } from 'node:http'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join, resolve, extname } from 'node:path'
@@ -8,19 +11,29 @@ import { evaluate, readSpec } from './src/engine.mjs'
 import { replay } from './src/replay.mjs'
 import { decision } from './web/pairs.mjs'
 
-function serve(port) {
+function serve(port, repo) {
+  const api = repo && localRunner(resolve(repo), port, import.meta.filename)
   const types = {
     '.html': 'text/html',
     '.css': 'text/css',
     '.mjs': 'text/javascript',
     '.json': 'application/json',
+    '.woff2': 'font/woff2',
     '.svg': 'image/svg+xml',
   }
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw Error('Invalid port')
   createServer((req, res) => {
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
+    )
+    if (api && req.url.startsWith('/api/')) return api(req, res)
     const url = req.url.split('?')[0]
     const path = url === '/' ? 'index.html' : url.slice(1)
-    if (['GET', 'HEAD'].includes(req.method) && /^(data\/)?[a-z0-9-]+\.(html|css|mjs|json|svg)$/.test(path)) {
+    if (
+      ['GET', 'HEAD'].includes(req.method) &&
+      /^(data\/)?[a-z0-9-]+\.(html|css|mjs|json|svg|woff2)$/.test(path)
+    ) {
       try {
         const file = readFileSync(join(import.meta.dirname, 'web', path))
         res.writeHead(200, {
@@ -28,17 +41,24 @@ function serve(port) {
           'Cache-Control': 'no-store',
           'X-Content-Type-Options': 'nosniff',
         })
-        return res.end(file)
+        return res.end(
+          api && path === 'index.html'
+            ? file.toString().replace('<head>', '<head><meta name="darwin-local" content="enabled">')
+            : file,
+        )
       } catch {}
     }
     res.writeHead(404).end()
   }).listen(port, '127.0.0.1', () => console.log('Darwin http://127.0.0.1:' + port))
 }
 
-function main([cmd, file, ...args]) {
+async function main([cmd, file, ...args]) {
   if (!cmd || ['help', '--help', '-h'].includes(cmd))
     return console.log(`Darwin · Node 24+
-  serve [port]                         Explore experiments on localhost
+  doctor [--live]                      Check local CLI sessions, optionally send a ping
+  campaign AGENT_OS_REPO [--pr] [--reverse] Replay #61 + #62 and verify tests on beta
+    [--providers codex,claude,gemini | --answers DIR] [--out DIR]
+  serve [port] [--repo AGENT_OS_REPO]  Explore offline or enable local campaigns
   run PLAN.json                        Evaluate the proposed settings
   search PLAN.json                     Try one change at a time, then check holdout
   replay AGENT_OS_REPO [--seed-patch]  Reproduce PR #66 using local Git history
@@ -48,13 +68,27 @@ function main([cmd, file, ...args]) {
   inspect RUNS.json                    Validate and print a decision
   run, search, replay accept --rounds N and --out FOLDER.
   Use only trusted drivers. They run with your local privileges.`)
+  if (cmd === 'campaign') return campaign(file, args)
+  if (cmd === 'doctor' && (!file || file === '--live') && !args.length) {
+    const status = await doctor(selection(), !!file)
+    console.log(JSON.stringify(status, null, 2))
+    if (status.some((item) => item.state !== (file ? 'ready' : 'session'))) process.exitCode = 1
+    return
+  }
   if (cmd === 'prepare' && file && args.length === 1) return prepare(file, args[0])
   if (cmd === 'collect' && file && !args.length) return collect(file)
   if (cmd === 'unblind' && file && args.length === 1) {
     unblind(file, args[0])
     return console.log('Import', join(file, 'blind.json'))
   }
-  if (cmd === 'serve' && !args.length) return serve(Number(file ?? 4173))
+  if (cmd === 'serve') {
+    if (file === '--repo') {
+      args.unshift(file)
+      file = undefined
+    }
+    if (!args.length || (args.length === 2 && args[0] === '--repo'))
+      return serve(Number(file ?? 4173), args[1])
+  }
   if (cmd === 'inspect' && file && !args.length)
     return console.log(JSON.stringify(decision(JSON.parse(readFileSync(file))), null, 2))
   if (!file || !['run', 'search', 'replay'].includes(cmd)) throw Error('See node darwin.mjs --help')
@@ -86,7 +120,7 @@ function main([cmd, file, ...args]) {
   console.log('Import in Darwin:', dest)
 }
 try {
-  main(process.argv.slice(2))
+  await main(process.argv.slice(2))
 } catch (e) {
   console.error('Darwin:', e.message)
   process.exitCode = 1

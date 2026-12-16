@@ -1,3 +1,4 @@
+import { setup } from './studio.mjs'
 import { simulate } from './lab.mjs'
 import { compare, label, decision } from './pairs.mjs'
 
@@ -424,13 +425,14 @@ for (const [v, k] of Object.entries(label)) $('type').add(new Option(k, v))
 $('type').onchange = $('query').oninput = render
 $('pick').onchange = (e) => {
   select(e.target.value)
-  location.hash = chosen === 'context' ? 'context' : 'experiment'
+  location.hash = chosen === 'context' ? 'context' : chosen === 'original' ? 'original' : 'experiment'
 }
 for (const b of $('modes').children)
   b.onclick = () => {
     const q = $('query').value,
       k = $('type').value
     select(b.value)
+    history.replaceState(null, '', '#' + b.value)
     $('query').value = q
     $('type').value = k
     render()
@@ -610,16 +612,9 @@ function blind(index = 0) {
     }),
   )
 }
+let renderStudio
 function route() {
-  const review = location.hash === '#blind'
-  if (location.hash === '#context' && chosen !== 'context') select('context')
-  if (location.hash === '#experiment' && chosen === 'context') select('original')
-  $('lab').hidden = review
-  $('blind').hidden = !review
-  for (const a of document.querySelectorAll('nav a')) {
-    if (a.hash === (review ? '#blind' : '#experiment')) a.setAttribute('aria-current', 'page')
-    else a.removeAttribute('aria-current')
-  }
+  renderStudio()
   hideTip()
   scrollTo(0, 0)
 }
@@ -640,6 +635,7 @@ async function boot() {
   )
   select('original')
   blind()
+  renderStudio = await setup({ experiments, trials, blind, select, modal, download })
   route()
   window.addEventListener('hashchange', route)
 }
