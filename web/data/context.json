@@ -1,0 +1,472 @@
+{
+  "title": "Kontextval",
+  "A": "bc24cd1018f167cdb3b4668cd65e43cc567d39c328be2a12febb59cde7c8dd9d",
+  "B": "2b07749cf58e137ebea92082473d1877898543cb48771370fd3c4492bc25b3eb",
+  "hashes": {
+    "plan": "dcd596413e13321018cc191623df9fd36eb153d331c8c32d6dfefc5ec8bf163b",
+    "driver": "77381c49dd7e5edabebfbc8b50f374ea45b471ff28762971e4ce5f486a8bda06"
+  },
+  "node": "v24.22.3",
+  "platform": "linux",
+  "started": "2026-12-16T21:23:11.515Z",
+  "cases": [
+    {
+      "name": "SSO callback",
+      "file": "Kontextval"
+    },
+    {
+      "name": "Receipts",
+      "file": "Kontextval"
+    }
+  ],
+  "repeats": 3,
+  "runs": [
+    {
+      "round": 1,
+      "arm": "A",
+      "results": [
+        {
+          "file": "Kontextval",
+          "name": "SSO callback",
+          "status": "fail",
+          "ms": 51,
+          "error": "Expected \"SSO.js\"\nReceived \"guide\""
+        },
+        {
+          "file": "Kontextval",
+          "name": "Receipts",
+          "status": "pass",
+          "ms": 46
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "arm": "B",
+      "results": [
+        {
+          "file": "Kontextval",
+          "name": "SSO callback",
+          "status": "pass",
+          "ms": 55
+        },
+        {
+          "file": "Kontextval",
+          "name": "Receipts",
+          "status": "pass",
+          "ms": 49
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "arm": "B",
+      "results": [
+        {
+          "file": "Kontextval",
+          "name": "SSO callback",
+          "status": "pass",
+          "ms": 52
+        },
+        {
+          "file": "Kontextval",
+          "name": "Receipts",
+          "status": "pass",
+          "ms": 56
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "arm": "A",
+      "results": [
+        {
+          "file": "Kontextval",
+          "name": "SSO callback",
+          "status": "fail",
+          "ms": 53,
+          "error": "Expected \"SSO.js\"\nReceived \"guide\""
+        },
+        {
+          "file": "Kontextval",
+          "name": "Receipts",
+          "status": "pass",
+          "ms": 55
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "arm": "A",
+      "results": [
+        {
+          "file": "Kontextval",
+          "name": "SSO callback",
+          "status": "fail",
+          "ms": 47,
+          "error": "Expected \"SSO.js\"\nReceived \"guide\""
+        },
+        {
+          "file": "Kontextval",
+          "name": "Receipts",
+          "status": "pass",
+          "ms": 51
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "arm": "B",
+      "results": [
+        {
+          "file": "Kontextval",
+          "name": "SSO callback",
+          "status": "pass",
+          "ms": 130
+        },
+        {
+          "file": "Kontextval",
+          "name": "Receipts",
+          "status": "pass",
+          "ms": 58
+        }
+      ]
+    }
+  ],
+  "decision": {
+    "status": "review",
+    "regressions": [],
+    "totals": {
+      "win": 1,
+      "loss": 0,
+      "mixed": 0,
+      "fail": 0,
+      "ok": 1
+    }
+  },
+  "search": {
+    "trials": [
+      {
+        "generation": 1,
+        "field": "fold",
+        "value": true,
+        "parent": "bc24cd1018f167cdb3b4668cd65e43cc567d39c328be2a12febb59cde7c8dd9d",
+        "hash": "a04521c967d8793bab2d4d069c68030bb1cff1476df7e613ca76476684d78518",
+        "status": "review",
+        "regressions": [],
+        "totals": {
+          "win": 1,
+          "loss": 0,
+          "mixed": 0,
+          "fail": 1,
+          "ok": 1
+        },
+        "kept": true,
+        "observations": [
+          {
+            "arm": "A",
+            "round": 1,
+            "failed": [
+              "PDF export",
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "B",
+            "round": 1,
+            "failed": [
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "B",
+            "round": 2,
+            "failed": [
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "A",
+            "round": 2,
+            "failed": [
+              "PDF export",
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "A",
+            "round": 3,
+            "failed": [
+              "PDF export",
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "B",
+            "round": 3,
+            "failed": [
+              "Worker queue"
+            ]
+          }
+        ]
+      },
+      {
+        "generation": 1,
+        "field": "pathWeight",
+        "value": 2,
+        "parent": "bc24cd1018f167cdb3b4668cd65e43cc567d39c328be2a12febb59cde7c8dd9d",
+        "hash": "6a530953b35e3d99cadafd9347e3106101f5384a631ace804b1839dc1840cefc",
+        "status": "review",
+        "regressions": [],
+        "totals": {
+          "win": 1,
+          "loss": 0,
+          "mixed": 0,
+          "fail": 1,
+          "ok": 1
+        },
+        "kept": false,
+        "observations": [
+          {
+            "arm": "A",
+            "round": 1,
+            "failed": [
+              "PDF export",
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "B",
+            "round": 1,
+            "failed": [
+              "PDF export"
+            ]
+          },
+          {
+            "arm": "B",
+            "round": 2,
+            "failed": [
+              "PDF export"
+            ]
+          },
+          {
+            "arm": "A",
+            "round": 2,
+            "failed": [
+              "PDF export",
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "A",
+            "round": 3,
+            "failed": [
+              "PDF export",
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "B",
+            "round": 3,
+            "failed": [
+              "PDF export"
+            ]
+          }
+        ]
+      },
+      {
+        "generation": 1,
+        "field": "pathWeight",
+        "value": 5,
+        "parent": "bc24cd1018f167cdb3b4668cd65e43cc567d39c328be2a12febb59cde7c8dd9d",
+        "hash": "7d895d617efab62e162b175a9ab218ea1733809b061e5d1ad3c7f1a5d923d515",
+        "status": "reject",
+        "regressions": [
+          "Routing"
+        ],
+        "totals": {
+          "win": 1,
+          "loss": 1,
+          "mixed": 0,
+          "fail": 1,
+          "ok": 0
+        },
+        "kept": false,
+        "observations": [
+          {
+            "arm": "A",
+            "round": 1,
+            "failed": [
+              "PDF export",
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "B",
+            "round": 1,
+            "failed": [
+              "PDF export",
+              "Routing"
+            ]
+          },
+          {
+            "arm": "B",
+            "round": 2,
+            "failed": [
+              "PDF export",
+              "Routing"
+            ]
+          },
+          {
+            "arm": "A",
+            "round": 2,
+            "failed": [
+              "PDF export",
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "A",
+            "round": 3,
+            "failed": [
+              "PDF export",
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "B",
+            "round": 3,
+            "failed": [
+              "PDF export",
+              "Routing"
+            ]
+          }
+        ]
+      },
+      {
+        "generation": 2,
+        "field": "pathWeight",
+        "value": 2,
+        "parent": "a04521c967d8793bab2d4d069c68030bb1cff1476df7e613ca76476684d78518",
+        "hash": "2b07749cf58e137ebea92082473d1877898543cb48771370fd3c4492bc25b3eb",
+        "status": "review",
+        "regressions": [],
+        "totals": {
+          "win": 1,
+          "loss": 0,
+          "mixed": 0,
+          "fail": 0,
+          "ok": 2
+        },
+        "kept": true,
+        "observations": [
+          {
+            "arm": "A",
+            "round": 1,
+            "failed": [
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "B",
+            "round": 1,
+            "failed": []
+          },
+          {
+            "arm": "B",
+            "round": 2,
+            "failed": []
+          },
+          {
+            "arm": "A",
+            "round": 2,
+            "failed": [
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "A",
+            "round": 3,
+            "failed": [
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "B",
+            "round": 3,
+            "failed": []
+          }
+        ]
+      },
+      {
+        "generation": 2,
+        "field": "pathWeight",
+        "value": 5,
+        "parent": "a04521c967d8793bab2d4d069c68030bb1cff1476df7e613ca76476684d78518",
+        "hash": "231ca48937f83516ca5f06d2d35bd29296bc13e970d9fd8714652fee3e890225",
+        "status": "reject",
+        "regressions": [
+          "Routing"
+        ],
+        "totals": {
+          "win": 1,
+          "loss": 1,
+          "mixed": 0,
+          "fail": 0,
+          "ok": 1
+        },
+        "kept": false,
+        "observations": [
+          {
+            "arm": "A",
+            "round": 1,
+            "failed": [
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "B",
+            "round": 1,
+            "failed": [
+              "Routing"
+            ]
+          },
+          {
+            "arm": "B",
+            "round": 2,
+            "failed": [
+              "Routing"
+            ]
+          },
+          {
+            "arm": "A",
+            "round": 2,
+            "failed": [
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "A",
+            "round": 3,
+            "failed": [
+              "Worker queue"
+            ]
+          },
+          {
+            "arm": "B",
+            "round": 3,
+            "failed": [
+              "Routing"
+            ]
+          }
+        ]
+      }
+    ],
+    "selected": {
+      "fold": true,
+      "pathWeight": 2
+    },
+    "trainingCases": 3,
+    "holdoutCases": 2
+  }
+}

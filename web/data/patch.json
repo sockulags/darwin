@@ -1,0 +1,1990 @@
+{
+  "seedPatch": "b091c751631b68a17768145786181372c032d00b0457f309263448e4e05705ad",
+  "experiment": "001",
+  "started": "2026-12-16T20:56:38.326Z",
+  "node": "v24.22.3",
+  "platform": "linux x64",
+  "git": "git version 2.56.1",
+  "repeats": 2,
+  "A": "039ebb6095c22e4b20f2c88f9ec558e79d7e3331",
+  "B": "b3fc92355cda75e15924f4fe513a40417b37c147",
+  "hashes": {
+    "A": {
+      "gate.mjs": "3990b43e03ddb158ae81cdc075affc867aa05a9ea8377045aeccde15414d4a92",
+      "gate-command.mjs": "74a2208377ee46e3c216dda04473188a86ea5d63fcc7533d58b7c85350fc5e9b",
+      "gate-worktree.mjs": "dee11207339951bbec81eba76fd08675cd22fea52da8a1240fe29a752e48810e"
+    },
+    "B": {
+      "gate.mjs": "ff585540e769a950019686775a397b9f014d736bc41624ba6f47d985661648b9",
+      "gate-command.mjs": "51c11001ac40a37bb307e93c3cfe244f3338434c9bd3c85d460cb70559fcbd0e",
+      "gate-worktree.mjs": "9868a43895502de1307be062a0b298866693ddce0b74cda793471a9e1f861500"
+    }
+  },
+  "probe": "d58aff133614a970d17391f5e71a7a35af2919a59d8fc72efc5895f9dbc6d567",
+  "runs": [
+    {
+      "round": 1,
+      "arm": "A",
+      "elapsed": 19200,
+      "results": [
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / readers first / Claude writes",
+          "status": "fail",
+          "ms": 572,
+          "error": "writer can edit\n+ actual - expected\n\n+ {\n+   hookSpecificOutput: {\n+     hookEventName: 'PreToolUse',\n+     permissionDecision: 'deny',\n+     permissionDecisionReason: '[agent-os-beta] Another session is using <temp>/gate-repo-sample. Use a separate Git worktree for this task and run commands from there.'\n+   }\n+ }\n- {}\n",
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / readers first / Codex writes",
+          "status": "fail",
+          "ms": 376,
+          "error": "writer can edit\n+ actual - expected\n\n+ {\n+   hookSpecificOutput: {\n+     hookEventName: 'PreToolUse',\n+     permissionDecision: 'deny',\n+     permissionDecisionReason: '[agent-os-beta] Another session is using <temp>/gate-repo-sample. Use a separate Git worktree for this task and run commands from there.'\n+   }\n+ }\n- {}\n",
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / writer first / Claude writes",
+          "status": "pass",
+          "ms": 322,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / writer first / Codex writes",
+          "status": "pass",
+          "ms": 384,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / readers first / Claude writes",
+          "status": "fail",
+          "ms": 398,
+          "error": "writer can edit\n+ actual - expected\n\n+ {\n+   hookSpecificOutput: {\n+     hookEventName: 'PreToolUse',\n+     permissionDecision: 'deny',\n+     permissionDecisionReason: '[agent-os-beta] Another session is using <temp>/gate-repo-sample-unit. Use a separate Git worktree for this task and run commands from there.'\n+   }\n+ }\n- {}\n",
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / readers first / Codex writes",
+          "status": "fail",
+          "ms": 246,
+          "error": "writer can edit\n+ actual - expected\n\n+ {\n+   hookSpecificOutput: {\n+     hookEventName: 'PreToolUse',\n+     permissionDecision: 'deny',\n+     permissionDecisionReason: '[agent-os-beta] Another session is using <temp>/gate-repo-sample-unit. Use a separate Git worktree for this task and run commands from there.'\n+   }\n+ }\n- {}\n",
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / writer first / Claude writes",
+          "status": "pass",
+          "ms": 272,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / writer first / Codex writes",
+          "status": "pass",
+          "ms": 267,
+          "group": "probe"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 11,
+          "name": "text that only mentions a gate command is no gate command",
+          "status": "pass",
+          "ms": 7,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 22,
+          "name": "a gate command reads its options from its own command only",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 28,
+          "name": "a gate command run through a shell wrapper is read",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 34,
+          "name": "the command forms agents use are read",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 46,
+          "name": "a Windows path and a PowerShell escape read as the shell passes them",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 53,
+          "name": "a check with quotes reads the same from the shell line and from the arguments",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 62,
+          "name": "cmd /c drops the outer quotes of its script",
+          "status": "pass",
+          "ms": 3,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 68,
+          "name": "a quote, a redirect or a separator ends a value where the shell ends it",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 73,
+          "name": "a prefix or a shell keyword before the command is skipped",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 85,
+          "name": "a continued line is one command",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 92,
+          "name": "a comment or a heredoc body is not run",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 104,
+          "name": "a line with a form the reader does not model gives no gate command",
+          "status": "pass",
+          "ms": 3,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 135,
+          "name": "a redirect names a file and keeps the command going",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 142,
+          "name": "a real command the hook cannot read registers through the shell command",
+          "status": "pass",
+          "ms": 357,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 157,
+          "name": "the shell command agrees with the hook on a check with quotes",
+          "status": "pass",
+          "ms": 393,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 29,
+          "name": "no host, ambiguous host or missing prompt cannot leave a command for another hook",
+          "status": "pass",
+          "ms": 1197,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 44,
+          "name": "cross-host IDs, linked trees and interleaved hooks cannot steal a stage or acknowledge it",
+          "status": "pass",
+          "ms": 2832,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 76,
+          "name": "parallel sessions must use different worktrees, including shell commands and Gemini edits",
+          "status": "pass",
+          "ms": 1743,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 107,
+          "name": "a live run cannot be taken over by reusing its name in another worktree",
+          "status": "pass",
+          "ms": 1315,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 128,
+          "name": "two early prompts keep changes separate when the writer stays active",
+          "status": "pass",
+          "ms": 306,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 128,
+          "name": "two early prompts keep changes separate when the writer pauses",
+          "status": "pass",
+          "ms": 535,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 147,
+          "name": "real hook processes racing for one checkout admit one writer even without a Codex turn ID",
+          "status": "pass",
+          "ms": 2120,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 173,
+          "name": "a later prompt cannot receive the earlier request or a legacy unowned command",
+          "status": "pass",
+          "ms": 796,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 188,
+          "name": "a repeated shell invocation cannot reuse an earlier hook acknowledgement",
+          "status": "pass",
+          "ms": 1497,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 201,
+          "name": "a shared root permits setup and evidence while its code has a writer",
+          "status": "fail",
+          "ms": 331,
+          "error": "cd \"<temp>\" && git -C gate-repo-sample worktree list | head -40; ls\n+ actual - expected\n\n+ {\n+   hookSpecificOutput: {\n+     hookEventName: 'PreToolUse',\n+     permissionDecision: 'deny',\n+     permissionDecisionReason: '[agent-os-beta] Another session is using <temp>/gate-repo-sample. Use a separate Git worktree for this task and run commands from there.'\n+   }\n+ }\n- {}\n",
+          "group": "added"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 249,
+          "name": "a reader does not reserve or inherit changes in the root",
+          "status": "fail",
+          "ms": 305,
+          "error": "The expression evaluated to a falsy value:\n\n  assert.ok(denied(writing.edit(foreign)))\n",
+          "group": "added"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 249,
+          "name": "a reader does not reserve or inherit changes in the linked worktree",
+          "status": "fail",
+          "ms": 358,
+          "error": "The expression evaluated to a falsy value:\n\n  assert.ok(denied(writing.edit(foreign)))\n",
+          "group": "added"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 274,
+          "name": "a write in the same shell call as begin still needs a report for its target worktree",
+          "status": "fail",
+          "ms": 303,
+          "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'block'\n",
+          "group": "added"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 54,
+          "name": "Codex applies a leading beta skill link and acknowledges the shell stage request",
+          "status": "pass",
+          "ms": 666,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 91,
+          "name": "a change in a worktree counts once the run has worked there, and another session's worktree never does",
+          "status": "pass",
+          "ms": 650,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 112,
+          "name": "a worktree is found by any spelling of its path, and one inside the main checkout is not read as the main one",
+          "status": "pass",
+          "ms": 701,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 131,
+          "name": "the run keeps one evidence folder: a write or a baseline in a linked worktree's own folder is refused with the right path",
+          "status": "pass",
+          "ms": 416,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 153,
+          "name": "the report script reads a run name or a worktree-relative path as the run's folder in the main checkout",
+          "status": "pass",
+          "ms": 261,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 164,
+          "name": "a baseline that changes after the stage began stops the next edit until the stage is begun again",
+          "status": "pass",
+          "ms": 228,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 183,
+          "name": "a gate command reaches only the session whose shell ran it, from whichever folder it ran in",
+          "status": "pass",
+          "ms": 832,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 203,
+          "name": "a command the hook already carried out leaves no second copy, and the end command is held to the report from the shell as well",
+          "status": "pass",
+          "ms": 2183,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 213,
+          "name": "a report is stamped on the worktree the run changed, and says so when that worktree is removed",
+          "status": "pass",
+          "ms": 3085,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 242,
+          "name": "the page is built only on request, and a build without it removes an older page",
+          "status": "pass",
+          "ms": 354,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 251,
+          "name": "a folder built before the stamp moved to the summary is still read as current",
+          "status": "pass",
+          "ms": 509,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 260,
+          "name": "a command in the background counts as work in progress until it reports, and for an hour at most",
+          "status": "pass",
+          "ms": 13,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 274,
+          "name": "a file read after a move into its folder, or through a path held in a variable, counts as opened",
+          "status": "pass",
+          "ms": 26,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 281,
+          "name": "the beta's command inside a message starts nothing, and the session is told so",
+          "status": "pass",
+          "ms": 53,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 289,
+          "name": "a plan is a plan, not code, also once it is committed",
+          "status": "pass",
+          "ms": 749,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 310,
+          "name": "while units are delivered the run log is asked for when a commit has landed, not at each edit",
+          "status": "pass",
+          "ms": 373,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 329,
+          "name": "a commit in the same second as the run opened is the run's, since git keeps whole seconds, and so is a merge of older work",
+          "status": "pass",
+          "ms": 274,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 344,
+          "name": "a worktree the run makes is the run's, also by a relative path or with its first change in the same line",
+          "status": "pass",
+          "ms": 732,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 373,
+          "name": "a baseline stops holding edits when a stage with none begins, and a test file named as the baseline is never held",
+          "status": "pass",
+          "ms": 404,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 391,
+          "name": "a second stage begun in a way the hook cannot read is carried out, not taken for the first",
+          "status": "pass",
+          "ms": 362,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 400,
+          "name": "a session that began under the older hook is still held to every worktree it stamped",
+          "status": "pass",
+          "ms": 381,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 414,
+          "name": "a worktree another session makes while the run adds its own is not the run's, and a clean one on an older commit is no change",
+          "status": "pass",
+          "ms": 449,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 430,
+          "name": "evidence in a linked worktree is named only when it is this run's, not another run's",
+          "status": "pass",
+          "ms": 562,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 449,
+          "name": "a message inside a begun run is reminded to record a correction in the policy, and one outside a run is not",
+          "status": "pass",
+          "ms": 1101,
+          "group": "existing"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "arm": "B",
+      "elapsed": 17069,
+      "results": [
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / readers first / Claude writes",
+          "status": "pass",
+          "ms": 1533,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / readers first / Codex writes",
+          "status": "pass",
+          "ms": 566,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / writer first / Claude writes",
+          "status": "pass",
+          "ms": 152,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / writer first / Codex writes",
+          "status": "pass",
+          "ms": 177,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / readers first / Claude writes",
+          "status": "pass",
+          "ms": 482,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / readers first / Codex writes",
+          "status": "pass",
+          "ms": 285,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / writer first / Claude writes",
+          "status": "pass",
+          "ms": 254,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / writer first / Codex writes",
+          "status": "pass",
+          "ms": 327,
+          "group": "probe"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 11,
+          "name": "text that only mentions a gate command is no gate command",
+          "status": "pass",
+          "ms": 10,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 22,
+          "name": "a gate command reads its options from its own command only",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 28,
+          "name": "a gate command run through a shell wrapper is read",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 34,
+          "name": "the command forms agents use are read",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 46,
+          "name": "a Windows path and a PowerShell escape read as the shell passes them",
+          "status": "pass",
+          "ms": 4,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 53,
+          "name": "a check with quotes reads the same from the shell line and from the arguments",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 62,
+          "name": "cmd /c drops the outer quotes of its script",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 68,
+          "name": "a quote, a redirect or a separator ends a value where the shell ends it",
+          "status": "pass",
+          "ms": 0,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 73,
+          "name": "a prefix or a shell keyword before the command is skipped",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 85,
+          "name": "a continued line is one command",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 92,
+          "name": "a comment or a heredoc body is not run",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 104,
+          "name": "a line with a form the reader does not model gives no gate command",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 135,
+          "name": "a redirect names a file and keeps the command going",
+          "status": "pass",
+          "ms": 3,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 142,
+          "name": "a real command the hook cannot read registers through the shell command",
+          "status": "pass",
+          "ms": 461,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 157,
+          "name": "the shell command agrees with the hook on a check with quotes",
+          "status": "pass",
+          "ms": 715,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 29,
+          "name": "no host, ambiguous host or missing prompt cannot leave a command for another hook",
+          "status": "pass",
+          "ms": 1852,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 44,
+          "name": "cross-host IDs, linked trees and interleaved hooks cannot steal a stage or acknowledge it",
+          "status": "pass",
+          "ms": 2072,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 76,
+          "name": "parallel sessions must use different worktrees, including shell commands and Gemini edits",
+          "status": "pass",
+          "ms": 656,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 107,
+          "name": "a live run cannot be taken over by reusing its name in another worktree",
+          "status": "pass",
+          "ms": 968,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 128,
+          "name": "two early prompts keep changes separate when the writer stays active",
+          "status": "pass",
+          "ms": 262,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 128,
+          "name": "two early prompts keep changes separate when the writer pauses",
+          "status": "pass",
+          "ms": 321,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 147,
+          "name": "real hook processes racing for one checkout admit one writer even without a Codex turn ID",
+          "status": "pass",
+          "ms": 818,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 173,
+          "name": "a later prompt cannot receive the earlier request or a legacy unowned command",
+          "status": "pass",
+          "ms": 687,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 188,
+          "name": "a repeated shell invocation cannot reuse an earlier hook acknowledgement",
+          "status": "pass",
+          "ms": 3195,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 201,
+          "name": "a shared root permits setup and evidence while its code has a writer",
+          "status": "pass",
+          "ms": 1118,
+          "group": "added"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 249,
+          "name": "a reader does not reserve or inherit changes in the root",
+          "status": "pass",
+          "ms": 364,
+          "group": "added"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 249,
+          "name": "a reader does not reserve or inherit changes in the linked worktree",
+          "status": "pass",
+          "ms": 594,
+          "group": "added"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 274,
+          "name": "a write in the same shell call as begin still needs a report for its target worktree",
+          "status": "pass",
+          "ms": 174,
+          "group": "added"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 54,
+          "name": "Codex applies a leading beta skill link and acknowledges the shell stage request",
+          "status": "pass",
+          "ms": 579,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 91,
+          "name": "a change in a worktree counts once the run has worked there, and another session's worktree never does",
+          "status": "pass",
+          "ms": 899,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 112,
+          "name": "a worktree is found by any spelling of its path, and one inside the main checkout is not read as the main one",
+          "status": "pass",
+          "ms": 196,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 131,
+          "name": "the run keeps one evidence folder: a write or a baseline in a linked worktree's own folder is refused with the right path",
+          "status": "pass",
+          "ms": 259,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 153,
+          "name": "the report script reads a run name or a worktree-relative path as the run's folder in the main checkout",
+          "status": "pass",
+          "ms": 320,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 164,
+          "name": "a baseline that changes after the stage began stops the next edit until the stage is begun again",
+          "status": "pass",
+          "ms": 351,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 183,
+          "name": "a gate command reaches only the session whose shell ran it, from whichever folder it ran in",
+          "status": "pass",
+          "ms": 523,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 203,
+          "name": "a command the hook already carried out leaves no second copy, and the end command is held to the report from the shell as well",
+          "status": "pass",
+          "ms": 732,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 213,
+          "name": "a report is stamped on the worktree the run changed, and says so when that worktree is removed",
+          "status": "pass",
+          "ms": 1385,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 242,
+          "name": "the page is built only on request, and a build without it removes an older page",
+          "status": "pass",
+          "ms": 215,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 251,
+          "name": "a folder built before the stamp moved to the summary is still read as current",
+          "status": "pass",
+          "ms": 111,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 260,
+          "name": "a command in the background counts as work in progress until it reports, and for an hour at most",
+          "status": "pass",
+          "ms": 4,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 274,
+          "name": "a file read after a move into its folder, or through a path held in a variable, counts as opened",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 281,
+          "name": "the beta's command inside a message starts nothing, and the session is told so",
+          "status": "pass",
+          "ms": 54,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 289,
+          "name": "a plan is a plan, not code, also once it is committed",
+          "status": "pass",
+          "ms": 243,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 310,
+          "name": "while units are delivered the run log is asked for when a commit has landed, not at each edit",
+          "status": "pass",
+          "ms": 373,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 329,
+          "name": "a commit in the same second as the run opened is the run's, since git keeps whole seconds, and so is a merge of older work",
+          "status": "pass",
+          "ms": 935,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 344,
+          "name": "a worktree the run makes is the run's, also by a relative path or with its first change in the same line",
+          "status": "pass",
+          "ms": 1818,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 373,
+          "name": "a baseline stops holding edits when a stage with none begins, and a test file named as the baseline is never held",
+          "status": "pass",
+          "ms": 543,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 391,
+          "name": "a second stage begun in a way the hook cannot read is carried out, not taken for the first",
+          "status": "pass",
+          "ms": 638,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 400,
+          "name": "a session that began under the older hook is still held to every worktree it stamped",
+          "status": "pass",
+          "ms": 639,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 414,
+          "name": "a worktree another session makes while the run adds its own is not the run's, and a clean one on an older commit is no change",
+          "status": "pass",
+          "ms": 265,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 430,
+          "name": "evidence in a linked worktree is named only when it is this run's, not another run's",
+          "status": "pass",
+          "ms": 221,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 449,
+          "name": "a message inside a begun run is reminded to record a correction in the policy, and one outside a run is not",
+          "status": "pass",
+          "ms": 335,
+          "group": "existing"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "arm": "B",
+      "elapsed": 11542,
+      "results": [
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / readers first / Claude writes",
+          "status": "pass",
+          "ms": 705,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / readers first / Codex writes",
+          "status": "pass",
+          "ms": 514,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / writer first / Claude writes",
+          "status": "pass",
+          "ms": 465,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / writer first / Codex writes",
+          "status": "pass",
+          "ms": 184,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / readers first / Claude writes",
+          "status": "pass",
+          "ms": 732,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / readers first / Codex writes",
+          "status": "pass",
+          "ms": 343,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / writer first / Claude writes",
+          "status": "pass",
+          "ms": 281,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / writer first / Codex writes",
+          "status": "pass",
+          "ms": 274,
+          "group": "probe"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 11,
+          "name": "text that only mentions a gate command is no gate command",
+          "status": "pass",
+          "ms": 4,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 22,
+          "name": "a gate command reads its options from its own command only",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 28,
+          "name": "a gate command run through a shell wrapper is read",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 34,
+          "name": "the command forms agents use are read",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 46,
+          "name": "a Windows path and a PowerShell escape read as the shell passes them",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 53,
+          "name": "a check with quotes reads the same from the shell line and from the arguments",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 62,
+          "name": "cmd /c drops the outer quotes of its script",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 68,
+          "name": "a quote, a redirect or a separator ends a value where the shell ends it",
+          "status": "pass",
+          "ms": 0,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 73,
+          "name": "a prefix or a shell keyword before the command is skipped",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 85,
+          "name": "a continued line is one command",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 92,
+          "name": "a comment or a heredoc body is not run",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 104,
+          "name": "a line with a form the reader does not model gives no gate command",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 135,
+          "name": "a redirect names a file and keeps the command going",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 142,
+          "name": "a real command the hook cannot read registers through the shell command",
+          "status": "pass",
+          "ms": 743,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 157,
+          "name": "the shell command agrees with the hook on a check with quotes",
+          "status": "pass",
+          "ms": 445,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 29,
+          "name": "no host, ambiguous host or missing prompt cannot leave a command for another hook",
+          "status": "pass",
+          "ms": 1278,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 44,
+          "name": "cross-host IDs, linked trees and interleaved hooks cannot steal a stage or acknowledge it",
+          "status": "pass",
+          "ms": 2176,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 76,
+          "name": "parallel sessions must use different worktrees, including shell commands and Gemini edits",
+          "status": "pass",
+          "ms": 778,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 107,
+          "name": "a live run cannot be taken over by reusing its name in another worktree",
+          "status": "pass",
+          "ms": 567,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 128,
+          "name": "two early prompts keep changes separate when the writer stays active",
+          "status": "pass",
+          "ms": 222,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 128,
+          "name": "two early prompts keep changes separate when the writer pauses",
+          "status": "pass",
+          "ms": 256,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 147,
+          "name": "real hook processes racing for one checkout admit one writer even without a Codex turn ID",
+          "status": "pass",
+          "ms": 663,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 173,
+          "name": "a later prompt cannot receive the earlier request or a legacy unowned command",
+          "status": "pass",
+          "ms": 453,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 188,
+          "name": "a repeated shell invocation cannot reuse an earlier hook acknowledgement",
+          "status": "pass",
+          "ms": 717,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 201,
+          "name": "a shared root permits setup and evidence while its code has a writer",
+          "status": "pass",
+          "ms": 404,
+          "group": "added"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 249,
+          "name": "a reader does not reserve or inherit changes in the root",
+          "status": "pass",
+          "ms": 225,
+          "group": "added"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 249,
+          "name": "a reader does not reserve or inherit changes in the linked worktree",
+          "status": "pass",
+          "ms": 223,
+          "group": "added"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 274,
+          "name": "a write in the same shell call as begin still needs a report for its target worktree",
+          "status": "pass",
+          "ms": 163,
+          "group": "added"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 54,
+          "name": "Codex applies a leading beta skill link and acknowledges the shell stage request",
+          "status": "pass",
+          "ms": 581,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 91,
+          "name": "a change in a worktree counts once the run has worked there, and another session's worktree never does",
+          "status": "pass",
+          "ms": 1030,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 112,
+          "name": "a worktree is found by any spelling of its path, and one inside the main checkout is not read as the main one",
+          "status": "pass",
+          "ms": 158,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 131,
+          "name": "the run keeps one evidence folder: a write or a baseline in a linked worktree's own folder is refused with the right path",
+          "status": "pass",
+          "ms": 175,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 153,
+          "name": "the report script reads a run name or a worktree-relative path as the run's folder in the main checkout",
+          "status": "pass",
+          "ms": 178,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 164,
+          "name": "a baseline that changes after the stage began stops the next edit until the stage is begun again",
+          "status": "pass",
+          "ms": 150,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 183,
+          "name": "a gate command reaches only the session whose shell ran it, from whichever folder it ran in",
+          "status": "pass",
+          "ms": 443,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 203,
+          "name": "a command the hook already carried out leaves no second copy, and the end command is held to the report from the shell as well",
+          "status": "pass",
+          "ms": 545,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 213,
+          "name": "a report is stamped on the worktree the run changed, and says so when that worktree is removed",
+          "status": "pass",
+          "ms": 829,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 242,
+          "name": "the page is built only on request, and a build without it removes an older page",
+          "status": "pass",
+          "ms": 147,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 251,
+          "name": "a folder built before the stamp moved to the summary is still read as current",
+          "status": "pass",
+          "ms": 126,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 260,
+          "name": "a command in the background counts as work in progress until it reports, and for an hour at most",
+          "status": "pass",
+          "ms": 5,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 274,
+          "name": "a file read after a move into its folder, or through a path held in a variable, counts as opened",
+          "status": "pass",
+          "ms": 4,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 281,
+          "name": "the beta's command inside a message starts nothing, and the session is told so",
+          "status": "pass",
+          "ms": 54,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 289,
+          "name": "a plan is a plan, not code, also once it is committed",
+          "status": "pass",
+          "ms": 248,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 310,
+          "name": "while units are delivered the run log is asked for when a commit has landed, not at each edit",
+          "status": "pass",
+          "ms": 143,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 329,
+          "name": "a commit in the same second as the run opened is the run's, since git keeps whole seconds, and so is a merge of older work",
+          "status": "pass",
+          "ms": 154,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 344,
+          "name": "a worktree the run makes is the run's, also by a relative path or with its first change in the same line",
+          "status": "pass",
+          "ms": 495,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 373,
+          "name": "a baseline stops holding edits when a stage with none begins, and a test file named as the baseline is never held",
+          "status": "pass",
+          "ms": 148,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 391,
+          "name": "a second stage begun in a way the hook cannot read is carried out, not taken for the first",
+          "status": "pass",
+          "ms": 226,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 400,
+          "name": "a session that began under the older hook is still held to every worktree it stamped",
+          "status": "pass",
+          "ms": 180,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 414,
+          "name": "a worktree another session makes while the run adds its own is not the run's, and a clean one on an older commit is no change",
+          "status": "pass",
+          "ms": 162,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 430,
+          "name": "evidence in a linked worktree is named only when it is this run's, not another run's",
+          "status": "pass",
+          "ms": 159,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 449,
+          "name": "a message inside a begun run is reminded to record a correction in the policy, and one outside a run is not",
+          "status": "pass",
+          "ms": 401,
+          "group": "existing"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "arm": "A",
+      "elapsed": 8335,
+      "results": [
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / readers first / Claude writes",
+          "status": "fail",
+          "ms": 549,
+          "error": "writer can edit\n+ actual - expected\n\n+ {\n+   hookSpecificOutput: {\n+     hookEventName: 'PreToolUse',\n+     permissionDecision: 'deny',\n+     permissionDecisionReason: '[agent-os-beta] Another session is using <temp>/gate-repo-sample. Use a separate Git worktree for this task and run commands from there.'\n+   }\n+ }\n- {}\n",
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / readers first / Codex writes",
+          "status": "fail",
+          "ms": 317,
+          "error": "writer can edit\n+ actual - expected\n\n+ {\n+   hookSpecificOutput: {\n+     hookEventName: 'PreToolUse',\n+     permissionDecision: 'deny',\n+     permissionDecisionReason: '[agent-os-beta] Another session is using <temp>/gate-repo-sample. Use a separate Git worktree for this task and run commands from there.'\n+   }\n+ }\n- {}\n",
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / writer first / Claude writes",
+          "status": "pass",
+          "ms": 202,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "root / writer first / Codex writes",
+          "status": "pass",
+          "ms": 207,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / readers first / Claude writes",
+          "status": "fail",
+          "ms": 338,
+          "error": "writer can edit\n+ actual - expected\n\n+ {\n+   hookSpecificOutput: {\n+     hookEventName: 'PreToolUse',\n+     permissionDecision: 'deny',\n+     permissionDecisionReason: '[agent-os-beta] Another session is using <temp>/gate-repo-sample-unit. Use a separate Git worktree for this task and run commands from there.'\n+   }\n+ }\n- {}\n",
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / readers first / Codex writes",
+          "status": "fail",
+          "ms": 200,
+          "error": "writer can edit\n+ actual - expected\n\n+ {\n+   hookSpecificOutput: {\n+     hookEventName: 'PreToolUse',\n+     permissionDecision: 'deny',\n+     permissionDecisionReason: '[agent-os-beta] Another session is using <temp>/gate-repo-sample-unit. Use a separate Git worktree for this task and run commands from there.'\n+   }\n+ }\n- {}\n",
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / writer first / Claude writes",
+          "status": "pass",
+          "ms": 202,
+          "group": "probe"
+        },
+        {
+          "file": "darwin.test.mjs",
+          "line": 16,
+          "name": "worktree / writer first / Codex writes",
+          "status": "pass",
+          "ms": 286,
+          "group": "probe"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 11,
+          "name": "text that only mentions a gate command is no gate command",
+          "status": "pass",
+          "ms": 9,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 22,
+          "name": "a gate command reads its options from its own command only",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 28,
+          "name": "a gate command run through a shell wrapper is read",
+          "status": "pass",
+          "ms": 4,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 34,
+          "name": "the command forms agents use are read",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 46,
+          "name": "a Windows path and a PowerShell escape read as the shell passes them",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 53,
+          "name": "a check with quotes reads the same from the shell line and from the arguments",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 62,
+          "name": "cmd /c drops the outer quotes of its script",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 68,
+          "name": "a quote, a redirect or a separator ends a value where the shell ends it",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 73,
+          "name": "a prefix or a shell keyword before the command is skipped",
+          "status": "pass",
+          "ms": 3,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 85,
+          "name": "a continued line is one command",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 92,
+          "name": "a comment or a heredoc body is not run",
+          "status": "pass",
+          "ms": 2,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 104,
+          "name": "a line with a form the reader does not model gives no gate command",
+          "status": "pass",
+          "ms": 1,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 135,
+          "name": "a redirect names a file and keeps the command going",
+          "status": "pass",
+          "ms": 4,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 142,
+          "name": "a real command the hook cannot read registers through the shell command",
+          "status": "pass",
+          "ms": 253,
+          "group": "existing"
+        },
+        {
+          "file": "gate-command.test.mjs",
+          "line": 157,
+          "name": "the shell command agrees with the hook on a check with quotes",
+          "status": "pass",
+          "ms": 442,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 29,
+          "name": "no host, ambiguous host or missing prompt cannot leave a command for another hook",
+          "status": "pass",
+          "ms": 800,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 44,
+          "name": "cross-host IDs, linked trees and interleaved hooks cannot steal a stage or acknowledge it",
+          "status": "pass",
+          "ms": 1640,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 76,
+          "name": "parallel sessions must use different worktrees, including shell commands and Gemini edits",
+          "status": "pass",
+          "ms": 547,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 107,
+          "name": "a live run cannot be taken over by reusing its name in another worktree",
+          "status": "pass",
+          "ms": 454,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 128,
+          "name": "two early prompts keep changes separate when the writer stays active",
+          "status": "pass",
+          "ms": 204,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 128,
+          "name": "two early prompts keep changes separate when the writer pauses",
+          "status": "pass",
+          "ms": 274,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 147,
+          "name": "real hook processes racing for one checkout admit one writer even without a Codex turn ID",
+          "status": "pass",
+          "ms": 549,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 173,
+          "name": "a later prompt cannot receive the earlier request or a legacy unowned command",
+          "status": "pass",
+          "ms": 413,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 188,
+          "name": "a repeated shell invocation cannot reuse an earlier hook acknowledgement",
+          "status": "pass",
+          "ms": 650,
+          "group": "existing"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 201,
+          "name": "a shared root permits setup and evidence while its code has a writer",
+          "status": "fail",
+          "ms": 106,
+          "error": "cd \"<temp>\" && git -C gate-repo-sample worktree list | head -40; ls\n+ actual - expected\n\n+ {\n+   hookSpecificOutput: {\n+     hookEventName: 'PreToolUse',\n+     permissionDecision: 'deny',\n+     permissionDecisionReason: '[agent-os-beta] Another session is using <temp>/gate-repo-sample. Use a separate Git worktree for this task and run commands from there.'\n+   }\n+ }\n- {}\n",
+          "group": "added"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 249,
+          "name": "a reader does not reserve or inherit changes in the root",
+          "status": "fail",
+          "ms": 91,
+          "error": "The expression evaluated to a falsy value:\n\n  assert.ok(denied(writing.edit(foreign)))\n",
+          "group": "added"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 249,
+          "name": "a reader does not reserve or inherit changes in the linked worktree",
+          "status": "fail",
+          "ms": 152,
+          "error": "The expression evaluated to a falsy value:\n\n  assert.ok(denied(writing.edit(foreign)))\n",
+          "group": "added"
+        },
+        {
+          "file": "gate-session.test.mjs",
+          "line": 274,
+          "name": "a write in the same shell call as begin still needs a report for its target worktree",
+          "status": "fail",
+          "ms": 122,
+          "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'block'\n",
+          "group": "added"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 54,
+          "name": "Codex applies a leading beta skill link and acknowledges the shell stage request",
+          "status": "pass",
+          "ms": 385,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 91,
+          "name": "a change in a worktree counts once the run has worked there, and another session's worktree never does",
+          "status": "pass",
+          "ms": 448,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 112,
+          "name": "a worktree is found by any spelling of its path, and one inside the main checkout is not read as the main one",
+          "status": "pass",
+          "ms": 260,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 131,
+          "name": "the run keeps one evidence folder: a write or a baseline in a linked worktree's own folder is refused with the right path",
+          "status": "pass",
+          "ms": 143,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 153,
+          "name": "the report script reads a run name or a worktree-relative path as the run's folder in the main checkout",
+          "status": "pass",
+          "ms": 115,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 164,
+          "name": "a baseline that changes after the stage began stops the next edit until the stage is begun again",
+          "status": "pass",
+          "ms": 124,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 183,
+          "name": "a gate command reaches only the session whose shell ran it, from whichever folder it ran in",
+          "status": "pass",
+          "ms": 290,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 203,
+          "name": "a command the hook already carried out leaves no second copy, and the end command is held to the report from the shell as well",
+          "status": "pass",
+          "ms": 433,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 213,
+          "name": "a report is stamped on the worktree the run changed, and says so when that worktree is removed",
+          "status": "pass",
+          "ms": 698,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 242,
+          "name": "the page is built only on request, and a build without it removes an older page",
+          "status": "pass",
+          "ms": 160,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 251,
+          "name": "a folder built before the stamp moved to the summary is still read as current",
+          "status": "pass",
+          "ms": 139,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 260,
+          "name": "a command in the background counts as work in progress until it reports, and for an hour at most",
+          "status": "pass",
+          "ms": 4,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 274,
+          "name": "a file read after a move into its folder, or through a path held in a variable, counts as opened",
+          "status": "pass",
+          "ms": 3,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 281,
+          "name": "the beta's command inside a message starts nothing, and the session is told so",
+          "status": "pass",
+          "ms": 44,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 289,
+          "name": "a plan is a plan, not code, also once it is committed",
+          "status": "pass",
+          "ms": 259,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 310,
+          "name": "while units are delivered the run log is asked for when a commit has landed, not at each edit",
+          "status": "pass",
+          "ms": 166,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 329,
+          "name": "a commit in the same second as the run opened is the run's, since git keeps whole seconds, and so is a merge of older work",
+          "status": "pass",
+          "ms": 151,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 344,
+          "name": "a worktree the run makes is the run's, also by a relative path or with its first change in the same line",
+          "status": "pass",
+          "ms": 366,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 373,
+          "name": "a baseline stops holding edits when a stage with none begins, and a test file named as the baseline is never held",
+          "status": "pass",
+          "ms": 160,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 391,
+          "name": "a second stage begun in a way the hook cannot read is carried out, not taken for the first",
+          "status": "pass",
+          "ms": 191,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 400,
+          "name": "a session that began under the older hook is still held to every worktree it stamped",
+          "status": "pass",
+          "ms": 164,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 414,
+          "name": "a worktree another session makes while the run adds its own is not the run's, and a clean one on an older commit is no change",
+          "status": "pass",
+          "ms": 146,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 430,
+          "name": "evidence in a linked worktree is named only when it is this run's, not another run's",
+          "status": "pass",
+          "ms": 152,
+          "group": "existing"
+        },
+        {
+          "file": "gate-worktree.test.mjs",
+          "line": 449,
+          "name": "a message inside a begun run is reminded to record a correction in the policy, and one outside a run is not",
+          "status": "pass",
+          "ms": 307,
+          "group": "existing"
+        }
+      ]
+    }
+  ]
+}

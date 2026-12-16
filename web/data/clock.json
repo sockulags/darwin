@@ -1,0 +1,265 @@
+[
+  {
+    "round": 1,
+    "arm": "A",
+    "mode": "now",
+    "results": [
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer stays active",
+        "status": "fail",
+        "ms": 737,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ {\n+   decision: 'block',\n+   reason: `[agent-os-beta] This run changed files and has no evidence report built from the code as it is now. Follow playbooks/evidence-and-pr.md. The run's folder is <temp>/gate-repo-sample/.agent-os/evidence/late, in the main checkout. Then run: node \"<temp>/beta/scripts/evidence-report.mjs\" \"<temp>/gate-repo-sample/.agent-os/evidence/late\". Give a claim the verdict INCONCLUSIVE when no check could run.`\n+ }\n- {}\n"
+      },
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer pauses",
+        "status": "fail",
+        "ms": 1005,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ {\n+   decision: 'block',\n+   reason: `[agent-os-beta] This run changed files and has no evidence report built from the code as it is now. Follow playbooks/evidence-and-pr.md. The run's folder is <temp>/gate-repo-sample/.agent-os/evidence/late, in the main checkout. Then run: node \"<temp>/beta/scripts/evidence-report.mjs\" \"<temp>/gate-repo-sample/.agent-os/evidence/late\". Give a claim the verdict INCONCLUSIVE when no check could run.`\n+ }\n- {}\n"
+      }
+    ]
+  },
+  {
+    "round": 1,
+    "arm": "A",
+    "mode": "old",
+    "results": [
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer stays active",
+        "status": "pass",
+        "ms": 385
+      },
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer pauses",
+        "status": "pass",
+        "ms": 553
+      }
+    ]
+  },
+  {
+    "round": 1,
+    "arm": "B",
+    "mode": "now",
+    "results": [
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer stays active",
+        "status": "pass",
+        "ms": 227
+      },
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer pauses",
+        "status": "fail",
+        "ms": 222,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ {\n+   decision: 'block',\n+   reason: `[agent-os-beta] This run changed files and has no evidence report built from the code as it is now. Follow playbooks/evidence-and-pr.md. The run's folder is <temp>/gate-repo-sample/.agent-os/evidence/late, in the main checkout. Then run: node \"<temp>/beta/scripts/evidence-report.mjs\" \"<temp>/gate-repo-sample/.agent-os/evidence/late\". Give a claim the verdict INCONCLUSIVE when no check could run.`\n+ }\n- {}\n"
+      }
+    ]
+  },
+  {
+    "round": 1,
+    "arm": "B",
+    "mode": "old",
+    "results": [
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer stays active",
+        "status": "pass",
+        "ms": 323
+      },
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer pauses",
+        "status": "pass",
+        "ms": 720
+      }
+    ]
+  },
+  {
+    "round": 2,
+    "arm": "B",
+    "mode": "old",
+    "results": [
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer stays active",
+        "status": "pass",
+        "ms": 290
+      },
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer pauses",
+        "status": "pass",
+        "ms": 260
+      }
+    ]
+  },
+  {
+    "round": 2,
+    "arm": "B",
+    "mode": "now",
+    "results": [
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer stays active",
+        "status": "fail",
+        "ms": 263,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ {\n+   decision: 'block',\n+   reason: `[agent-os-beta] This run changed files and has no evidence report built from the code as it is now. Follow playbooks/evidence-and-pr.md. The run's folder is <temp>/gate-repo-sample/.agent-os/evidence/late, in the main checkout. Then run: node \"<temp>/beta/scripts/evidence-report.mjs\" \"<temp>/gate-repo-sample/.agent-os/evidence/late\". Give a claim the verdict INCONCLUSIVE when no check could run.`\n+ }\n- {}\n"
+      },
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer pauses",
+        "status": "fail",
+        "ms": 230,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ {\n+   decision: 'block',\n+   reason: `[agent-os-beta] This run changed files and has no evidence report built from the code as it is now. Follow playbooks/evidence-and-pr.md. The run's folder is <temp>/gate-repo-sample/.agent-os/evidence/late, in the main checkout. Then run: node \"<temp>/beta/scripts/evidence-report.mjs\" \"<temp>/gate-repo-sample/.agent-os/evidence/late\". Give a claim the verdict INCONCLUSIVE when no check could run.`\n+ }\n- {}\n"
+      }
+    ]
+  },
+  {
+    "round": 2,
+    "arm": "A",
+    "mode": "old",
+    "results": [
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer stays active",
+        "status": "pass",
+        "ms": 321
+      },
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer pauses",
+        "status": "pass",
+        "ms": 311
+      }
+    ]
+  },
+  {
+    "round": 2,
+    "arm": "A",
+    "mode": "now",
+    "results": [
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer stays active",
+        "status": "fail",
+        "ms": 255,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ {\n+   decision: 'block',\n+   reason: `[agent-os-beta] This run changed files and has no evidence report built from the code as it is now. Follow playbooks/evidence-and-pr.md. The run's folder is <temp>/gate-repo-sample/.agent-os/evidence/late, in the main checkout. Then run: node \"<temp>/beta/scripts/evidence-report.mjs\" \"<temp>/gate-repo-sample/.agent-os/evidence/late\". Give a claim the verdict INCONCLUSIVE when no check could run.`\n+ }\n- {}\n"
+      },
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer pauses",
+        "status": "fail",
+        "ms": 263,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ {\n+   decision: 'block',\n+   reason: `[agent-os-beta] This run changed files and has no evidence report built from the code as it is now. Follow playbooks/evidence-and-pr.md. The run's folder is <temp>/gate-repo-sample/.agent-os/evidence/late, in the main checkout. Then run: node \"<temp>/beta/scripts/evidence-report.mjs\" \"<temp>/gate-repo-sample/.agent-os/evidence/late\". Give a claim the verdict INCONCLUSIVE when no check could run.`\n+ }\n- {}\n"
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "arm": "A",
+    "mode": "now",
+    "results": [
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer stays active",
+        "status": "fail",
+        "ms": 387,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ {\n+   decision: 'block',\n+   reason: `[agent-os-beta] This run changed files and has no evidence report built from the code as it is now. Follow playbooks/evidence-and-pr.md. The run's folder is <temp>/gate-repo-sample/.agent-os/evidence/late, in the main checkout. Then run: node \"<temp>/beta/scripts/evidence-report.mjs\" \"<temp>/gate-repo-sample/.agent-os/evidence/late\". Give a claim the verdict INCONCLUSIVE when no check could run.`\n+ }\n- {}\n"
+      },
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer pauses",
+        "status": "fail",
+        "ms": 253,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ {\n+   decision: 'block',\n+   reason: `[agent-os-beta] This run changed files and has no evidence report built from the code as it is now. Follow playbooks/evidence-and-pr.md. The run's folder is <temp>/gate-repo-sample/.agent-os/evidence/late, in the main checkout. Then run: node \"<temp>/beta/scripts/evidence-report.mjs\" \"<temp>/gate-repo-sample/.agent-os/evidence/late\". Give a claim the verdict INCONCLUSIVE when no check could run.`\n+ }\n- {}\n"
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "arm": "A",
+    "mode": "old",
+    "results": [
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer stays active",
+        "status": "pass",
+        "ms": 378
+      },
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer pauses",
+        "status": "pass",
+        "ms": 567
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "arm": "B",
+    "mode": "now",
+    "results": [
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer stays active",
+        "status": "fail",
+        "ms": 389,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ {\n+   decision: 'block',\n+   reason: `[agent-os-beta] This run changed files and has no evidence report built from the code as it is now. Follow playbooks/evidence-and-pr.md. The run's folder is <temp>/gate-repo-sample/.agent-os/evidence/late, in the main checkout. Then run: node \"<temp>/beta/scripts/evidence-report.mjs\" \"<temp>/gate-repo-sample/.agent-os/evidence/late\". Give a claim the verdict INCONCLUSIVE when no check could run.`\n+ }\n- {}\n"
+      },
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer pauses",
+        "status": "fail",
+        "ms": 322,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ {\n+   decision: 'block',\n+   reason: `[agent-os-beta] This run changed files and has no evidence report built from the code as it is now. Follow playbooks/evidence-and-pr.md. The run's folder is <temp>/gate-repo-sample/.agent-os/evidence/late, in the main checkout. Then run: node \"<temp>/beta/scripts/evidence-report.mjs\" \"<temp>/gate-repo-sample/.agent-os/evidence/late\". Give a claim the verdict INCONCLUSIVE when no check could run.`\n+ }\n- {}\n"
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "arm": "B",
+    "mode": "old",
+    "results": [
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer stays active",
+        "status": "pass",
+        "ms": 242
+      },
+      {
+        "file": "gate-session.test.mjs",
+        "line": 128,
+        "name": "two early prompts keep changes separate when the writer pauses",
+        "status": "pass",
+        "ms": 197
+      }
+    ]
+  }
+]

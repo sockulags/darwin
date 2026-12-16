@@ -1,0 +1,15 @@
+{
+  "title":"Kontextval",
+  "driver":"driver.mjs",
+  "baseline":{"fold":false,"pathWeight":0},
+  "candidate":{"fold":true,"pathWeight":2},
+  "mutations":{"fold":[true],"pathWeight":[2,5]},
+  "maxTrials":5,
+  "cases":[
+    {"name":"PDF export","input":{"query":"export pdf","files":[{"path":"readme","body":"export"},{"path":"render","body":"EXPORT PDF"}]},"expected":"render"},
+    {"name":"Worker queue","input":{"query":"queue","files":[{"path":"example","body":"queue"},{"path":"queue.js","body":"jobs"}]},"expected":"queue.js"},
+    {"name":"Routing","input":{"query":"match route path","files":[{"path":"route","body":"old"},{"path":"router","body":"match route path"}]},"expected":"router"},
+    {"name":"SSO callback","split":"holdout","input":{"query":"sso callback","files":[{"path":"guide","body":"sso"},{"path":"SSO.js","body":"CALLBACK"}]},"expected":"SSO.js"},
+    {"name":"Receipts","split":"holdout","input":{"query":"store save receipt","files":[{"path":"store","body":"obsolete"},{"path":"ledger","body":"store save receipt"}]},"expected":"ledger"}
+  ]
+}

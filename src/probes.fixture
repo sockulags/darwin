@@ -1,0 +1,59 @@
+// New cases for the replay. Two readers share a checkout with one writer.
+// All host events are synthetic. Repositories and worktrees are real.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { repository, handle, runJson } from './gate-fixture.mjs'
+
+let seq = 0
+for (const linked of [false, true]) {
+  for (const before of [true, false]) {
+    for (const codex of [false, true]) {
+      const id = 'exp' + ++seq
+      const title = [linked ? 'worktree' : 'root', before ? 'readers first' : 'writer first',
+        codex ? 'Codex writes' : 'Claude writes'].join(' / ')
+      test(title, () => {
+        const {folder, run} = repository()
+        const root = fs.realpathSync.native(folder)
+        const cwd = linked ? root + '-unit' : root
+        if (linked) run('worktree','add','-q','-b','unit',cwd)
+        function session(role, asCodex) {
+          const key = id + role
+          const event = { cwd, session_id:key, ...(asCodex ? {turn_id:'t'} : {}) }
+          const call = (hook_event_name, data={}) => handle({...event,hook_event_name,...data})
+          const tool = (tool_name, tool_input) => call('PreToolUse', {tool_name,tool_input})
+          const shell = command => asCodex ? tool('exec_command',{cmd:command}) : tool('Bash',{command})
+          return {
+            start() {
+              call('UserPromptSubmit',{prompt:'$work '+role})
+              const begin = 'node gate.mjs begin --journey something-new --stage feature --run '+key+' --check observe'
+              assert.deepEqual(shell(begin), {}, role+' can register a run')
+              assert.ok(runJson(root,key), role+' run is recorded')
+            },
+            read() {
+              assert.deepEqual(shell('git status --short'), {}, role+' can read status')
+            },
+            write() {
+              assert.deepEqual(tool('Edit',{file_path:path.join(cwd,'a.txt')}), {}, 'writer can edit')
+            },
+            finish() {
+              assert.deepEqual(call('Stop'), {}, role+' can finish without owning the edit')
+              assert.deepEqual(runJson(root,key).changed ?? [], [], role+' reports no changes')
+            }
+          }
+        }
+        const writer = session('writer',codex)
+        const readers = [session('reader1',false),session('reader2',true)]
+        function inspect() { for (const r of readers) { r.start(); r.read() } }
+        if (before) inspect()
+        writer.start()
+        writer.write()
+        fs.appendFileSync(path.join(cwd,'a.txt'),'writer edit\n')
+        if (!before) inspect()
+        for (const r of readers) { r.read(); r.finish() }
+        writer.write()
+      })
+    }
+  }
+}

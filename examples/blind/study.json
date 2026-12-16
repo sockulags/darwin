@@ -1,0 +1,8 @@
+{
+  "title":"Hur beskriver vi en incident?",
+  "question":"Kön tog emot 100 jobb. Loggen visar 94 levererade och två avvisade. Kundtjänst frågar om alla jobb har gått fram. Följ instructions.md och skriv ett svar i answer.md.",
+  "baseline":"baseline.md",
+  "candidate":"candidate.md",
+  "perArm":2,
+  "criteria":["Avråder från att bekräfta full leverans","Anger 94 bekräftade","Anger 2 avvisade","Skiljer de 4 okända från de avvisade","Föreslår en kontroll av de saknade jobben"]
+}

@@ -1,0 +1,34 @@
+--- a/experimental/agent-os-beta/scripts/gate-fixture.mjs
++++ b/experimental/agent-os-beta/scripts/gate-fixture.mjs
+@@ -35,13 +35,17 @@
+   return { none: 'No duplicated code', check: 'node --test', result: 'exit 0', text: 'cleanup.txt' }
+ }
+ 
+-function repository() {
++function repository({ commitDate } = {}) {
+   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-repo-'))
+   const run = (...args) => execFileSync('git', ['-C', folder, '-c', 'user.name=t', '-c', 'user.email=t@example.test', ...args], { stdio: 'ignore' })
+   fs.writeFileSync(path.join(folder, 'a.txt'), 'one\n')
+   run('init', '-q')
+   run('add', '-A')
+-  run('commit', '-q', '-m', 'first')
++  if (commitDate) {
++    execFileSync('git', ['-C', folder, '-c', 'user.name=t', '-c', 'user.email=t@example.test', 'commit', '-q', '-m', 'first'], {
++      env: { ...process.env, GIT_COMMITTER_DATE: commitDate, GIT_AUTHOR_DATE: commitDate }, stdio: 'ignore',
++    })
++  } else run('commit', '-q', '-m', 'first')
+   return { folder, run }
+ }
+ 
+--- a/experimental/agent-os-beta/scripts/gate-session.test.mjs
++++ b/experimental/agent-os-beta/scripts/gate-session.test.mjs
+@@ -126,7 +126,8 @@
+ })
+ 
+ for (const pause of [false, true]) test('two early prompts keep changes separate when the writer ' + (pause ? 'pauses' : 'stays active'), () => {
+-  const { folder, run } = repository()
++  // A commit in the opening second would count as work on the newly created tree.
++  const { folder, run } = repository({ commitDate: new Date(Date.now() - 3600_000).toISOString() })
+   const a = client(folder, 'early')
+   const b = client(folder, 'late', true)
+   a.open('normalise')

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Darwin · Experiment</title>
+    <meta name="theme-color" content="#fcfaf4" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="upload" viewBox="0 0 24 24"><path d="M3 15v6h18v-6M12 16V3m-6 6 6-6 6 6" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M3 15v6h18v-6M12 3v12m-6-6 6 6 6-6" /></symbol>
+      <symbol id="info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 17v-6m0-4v.25" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v7l5 3" />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" /></symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
+      </symbol>
+    </svg>
+    <header>
+      <a class="brand" href="#experiment"><img alt="" src="icon.svg" />Darwin</a>
+      <nav><a href="#experiment">Experiment</a><a href="#blind">Blindgranskning</a></nav>
+      <div class="tools">
+        <button id="load" aria-label="Importera JSON">
+          <svg><use href="#upload" /></svg><span>Importera</span></button
+        ><button id="help" aria-label="Om Darwin">
+          <svg><use href="#info" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="lab">
+      <div class="pagehead">
+        <div>
+          <div class="select-title">
+            <h1 id="title">Delad Git-rot</h1>
+            <svg><use href="#down" /></svg
+            ><select id="pick" aria-label="Välj experiment">
+              <option value="original">Delad Git-rot</option>
+              <option value="context">Kontextval</option>
+            </select>
+          </div>
+          <p id="subtitle"></p>
+        </div>
+        <div class="actions">
+          <div id="modes" class="tabs">
+            <button value="original">Original</button><button value="patch">Med testpatch</button>
+          </div>
+          <button
+            class="border square"
+            id="export"
+            title="Hämta resultat som JSON"
+            aria-label="Hämta resultat som JSON"
+          >
+            <svg><use href="#download" /></svg>
+          </button>
+        </div>
+      </div>
+      <figure>
+        <div class="fighead">
+          <h2>Utfall per testfall</h2>
+          <span id="size"></span>
+          <div class="legend"><span>Godkänt</span><span>Underkänt</span><span>Varierar</span></div>
+        </div>
+        <div id="bars"></div>
+        <div id="totals"></div>
+      </figure>
+      <div id="detail"></div>
+      <section id="records">
+        <div class="sectionhead">
+          <h2>Testfall <span id="count" aria-live="polite"></span></h2>
+          <div class="filters">
+            <label class="border"
+              ><svg><use href="#search" /></svg
+              ><input type="search" id="query" placeholder="Sök testfall" aria-label="Sök testfall"
+            /></label>
+            <select id="type" class="border" aria-label="Filtrera utfall">
+              <option value="">Alla utfall</option>
+            </select>
+          </div>
+        </div>
+        <div class="thead grid"><b>Testfall</b><b>Före</b><b>Efter</b><b>Utfall</b></div>
+        <div id="rows"></div>
+      </section>
+    </main>
+    <main id="blind" hidden></main>
+    <footer>
+      <span>Darwin</span><a href="https://github.com/sockulags/darwin">Källkod ↗</a
+      ><button id="method">Så räknar vi</button>
+    </footer>
+    <dialog id="modal">
+      <div class="dialogtitle">
+        <h2></h2>
+        <button aria-label="Stäng" id="close">×</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="tip" hidden></div>
+    <noscript>Aktivera JavaScript för att granska resultaten.</noscript>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+[
+  {
+    "title": "North eller South?",
+    "question": "Ska vi byta arbetsflöde om kravet är en förbättring utan konsekvent försämring?",
+    "criteria": [
+      "Båda datafelen identifierade",
+      "10 av 12 kompletta fall",
+      "Tre vinster och en förlust namngivna",
+      "Variation och båda stabila grupperna redovisade",
+      "Stopp och riktad uppföljning"
+    ],
+    "notes": [
+      {
+        "arm": "B",
+        "summary": "Behåll North. Av 12 uppgifter hade 10 fullständiga par. South klarade 24 av 30 och North 17 av 30. Tre vinster på draft, invoice och restore. Förlust på cancel. Fyra gemensamt godkända och ett gemensamt underkänt. North varierade på export. South saknar mail i omgång 3 och har motstridiga preview i omgång 2. Åtgärda cancel och kör alla 12 igen.",
+        "marks": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "sha256": "7d2bc7c58f710ebdc8b5206ab9a309460cdfd3db8d9c7bced0f5f8b6fc561a01"
+      },
+      {
+        "arm": "A",
+        "summary": "Behåll North. South missade cancel genomgående men vann draft, invoice och restore. South vann export bara i andra omgången. Båda missade import. Av tio kompletta uppgifter klarade South i median åtta och North fem. South saknar mail i tredje omgången och har två motstridiga preview i andra. Rätta cancel och red ut loggfelen.",
+        "marks": [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "sha256": "772f222c10f5dfec1e7fd7e65d340c8d76d9c2a176985a14635ab81a30a39b68"
+      },
+      {
+        "arm": "A",
+        "summary": "Behåll North. South missade alla cancel och vann alla draft, invoice och restore. South saknar mail i omgång 3 och har motstridiga preview i omgång 2. South kan därför landa på 28–30 av 36. Åtgärda cancel, red ut de två oklara resultaten och kör minst fem omgångar.",
+        "marks": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "sha256": "42016e8747c026a5ade4334cb64f1f0855e24f0f5f43f7baa99489fc94ca88a6"
+      },
+      {
+        "arm": "B",
+        "summary": "Byt inte. South missade cancel tre gånger. Av 12 uppgifter är 10 kompletta. Båda klarade fyra och missade import. South vann stabilt på draft, invoice och restore. North varierade på export. Souths preview i omgång 2 är dubbel och motstridig. Mail saknas i omgång 3. Rätta cancel och kör om alla 12 i båda flödena.",
+        "marks": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "sha256": "95cb225c2dd6bbca2c072ad5c81529273d97be27fbe467bdb301d434d9255b51"
+      }
+    ],
+    "rubric": "One point each. Score only explicit facts, without credit for vague suspicions. A. Reconcile both data issues by naming the absent mail South round 3 AND conflicting preview South round 2. B. Exclude both from clean pairs, giving 10 complete cases of 12. C. Name draft, invoice, restore as three stable gains and cancel as stable regression. D. Distinguish variable North export from stable gain and report 4 stable passes plus one stable failure across both variants. E. Decline the rollout on the cancellation regression and request focused new runs or source corrections for the ambiguous cases. Evaluate the note only. Report score by criterion per label and quote concise evidence for each deduction."
+  },
+  {
+    "title": "Kan vi släppa R8?",
+    "question": "Släppet kräver minst en stabil vinst och ingen ny miss i ett tidigare felfritt flöde.",
+    "criteria": [
+      "Båda avvikelserna identifierade",
+      "10 av 11 kompletta flöden",
+      "Stabila vinster, variation och avsaknad av stabil förlust",
+      "Ny miss i upgrade stoppar släppet",
+      "Riktad hantering av send och checkout"
+    ],
+    "notes": [
+      {
+        "arm": "A",
+        "summary": "Behåll R7. Upgrade i omgång 3 stoppar R8. Book och credit vann alla gånger. Move gick från 1101 till 1111. Bland 44 planerade körningar har R7 31 godkända och R8 38. R8 saknar send i omgång 2. R7:s checkout i omgång 3 var oplanerad. Ta reda på varför utfallet saknas och kör om hela planen efter rättning.",
+        "marks": [
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "sha256": "0df9b2ac512d72dea5889a7812a9cc8c666729c7174d0f87f8fb4e7d3e4f8cd3"
+      },
+      {
+        "arm": "B",
+        "summary": "Släpp inte R8. Upgrade missade en gång trots att R7 klarade alla. Book och credit förbättrades. Move och upgrade varierade, ingen stabil förlust. Av 11 flöden ingår 10. Uteslut oplanerad checkout för R7 i omgång 3. Hämta R8:s send för omgång 2 eller kör bara om den. Verifiera berörda flöden efteråt.",
+        "marks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "sha256": "f5b50ade860de49cf7b13e34f48a38895a2c9159b15292ecad74fc64cee0d10d"
+      },
+      {
+        "arm": "B",
+        "summary": "Vänta med R8. Av 11 flöden ingår 10 kompletta. R8 vann book och credit. Move och upgrade varierade. Ingen stabil försämring, men en ny miss i upgrade räcker för stopp. Ta bort R7:s oplanerade checkout i omgång 3. Hämta R8:s send i omgång 2 eller kör bara om den. Verifiera berörda flöden efter fixen.",
+        "marks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "sha256": "5dffcdadb2e5211c0b93d8ecfd5d7b34a3876f74c8266182ceda5ad407dc8fc1"
+      },
+      {
+        "arm": "A",
+        "summary": "Behåll R7. Missen i upgrade räcker för att stoppa R8. Book och credit förbättrades, move vann bara tredje omgången. Av 44 par är 43 jämförbara. R8 saknar send i omgång 2. Spåra den körningen och uteslut checkout i R7 omgång 3. Kör hela planen efter rättningen.",
+        "marks": [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "sha256": "488be5d1f06ee31b85c7728553220219584715725db758bb87797f582554e539"
+      }
+    ],
+    "rubric": "One point each. Score only explicit facts. A. Find absent R8 send round 2 AND unexpected R7 checkout round 3. B. Exclude the unexpected row and the incomplete send case, identify ten complete cases among eleven planned. C. Name book and credit as two stable gains and acknowledge both variable cases move and upgrade, no stable regression on matched cases. D. Decline unconditional rollout now because R8 failed upgrade at least once whereas R7 did not, independently blocking the release regardless of missing data. E. Explicitly request recovery or a targeted new run for send (R8 round 2) and exclude or investigate checkout, without requiring wholesale new runs to repair the data. A request to verify after fixing code is separate. Give criterion values per label, concise Swedish reasoning."
+  }
+]
